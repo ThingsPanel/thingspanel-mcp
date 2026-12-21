@@ -46,18 +46,18 @@ def register_encore_focused_tools(server: FastMCP, client: Optional[ThingsPanelC
 
     async def encore_list_devices(page: int = 1, page_size: int = 20,
                                   search: Optional[str] = None, profile: str = "default") -> Dict[str, Any]:
-        """查询原生设备；需要部署 Community 设备元数据候选 d4e0540b 或兼容版本。"""
+        """查询原生设备；需要部署 Community v1.4.8 或兼容版本。"""
         query = pagination(page, page_size, 100)
         if query is None: return invalid_page()
         if search is not None: query["search"] = search
         return await read("/api/v2/devices", "已读取原生设备列表。", query=query, profile=profile)
 
     async def encore_get_device(device_id: str, profile: str = "default") -> Dict[str, Any]:
-        """读取原生设备详情；需要部署 Community 设备元数据候选。"""
+        """读取原生设备详情；需要部署 Community 社区 v1.4.8 原生设备服务。"""
         return await read("/api/v2/devices/:deviceID", "已读取原生设备详情。", path_params={"deviceID": device_id}, profile=profile)
 
     async def encore_get_device_runtime_state(device_id: str, profile: str = "default") -> Dict[str, Any]:
-        """读取原生设备运行状态；保留服务端原值，不推断离线或在线。需设备元数据候选。"""
+        """读取原生设备运行状态；保留服务端原值，不推断离线或在线。需社区 v1.4.8 原生设备服务。"""
         return await read("/api/v2/devices/:deviceID/runtime-state", "已读取服务端运行状态。", path_params={"deviceID": device_id}, profile=profile)
 
     async def encore_list_device_readings(device_id: str, page: int = 1, page_size: int = 20,
@@ -65,7 +65,7 @@ def register_encore_focused_tools(server: FastMCP, client: Optional[ThingsPanelC
                                           from_time: Optional[str] = None, to_time: Optional[str] = None,
                                           aggregation: str = "raw", window: Optional[str] = None,
                                           profile: str = "default") -> Dict[str, Any]:
-        """读取当前遥测、属性或事件；遥测历史使用 RFC3339 起止时间及可选聚合窗口。需设备元数据候选及可用的运行时。"""
+        """读取当前遥测、属性或事件；遥测历史使用 RFC3339 起止时间及可选聚合窗口。需社区 v1.4.8 原生设备服务及可用的运行时。"""
         query = pagination(page, page_size, 100)
         if query is None: return invalid_page()
         if kind not in ("telemetry", "attribute", "event"):

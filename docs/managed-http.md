@@ -7,3 +7,5 @@ Every call uses the current request identity; profiles and fixed configured cred
 The standalone stdio interface retains existing profile configuration. Native metadata and northbound tools remain opt-in until their upstream deployment has been verified. Existing legacy tools are not restored by this change.
 
 Local validation: 57 existing tests and 2 managed request isolation tests passed. Formal Community integration, upstream JWT compatibility, end-to-end writes and installed-image acceptance remain required.
+
+Managed HTTP exposes two discovery tools: `discover_tools(query, offset, limit)` returns matching tool names, descriptions and complete input schemas (maximum 50 per response); `invoke_tool(name, arguments)` executes the original registered handler. Confirmation, ETag, idempotency, request identity and upstream permission checks remain inside those handlers. Unknown names are rejected. Standalone stdio continues exposing the full direct tool catalog.

@@ -158,14 +158,14 @@ def register_encore_asset_tools(server: FastMCP, client: Optional[EncoreAssetCli
 
     async def encore_upload_template_image(file_path: str, idempotency_key: str, confirmed: bool = False,
                                             profile: str = "default") -> Dict[str, Any]:
-        """上传模板图片；需要设备元数据候选和明确确认。成功不代表修改了模板。"""
+        """上传模板图片；需要社区 v1.4.8 原生设备服务和明确确认。成功不代表修改了模板。"""
         if not confirmed:
             return {"ok": False, "confirmation_required": True, "summary": "确认上传模板图片后再调用。"}
         return await api.upload(file_path, idempotency_key, profile)
 
     async def encore_download_metadata_artifact(download_id: str, output_path: str, confirmed: bool = False,
                                                  profile: str = "default") -> Dict[str, Any]:
-        """校验并保存原生导出文件；需要设备元数据候选和明确确认。"""
+        """校验并保存原生导出文件；需要社区 v1.4.8 原生设备服务和明确确认。"""
         if not confirmed:
             return {"ok": False, "confirmation_required": True, "summary": "确认写入新文件后再调用。"}
         return await api.download(download_id, output_path, profile)

@@ -26,7 +26,35 @@ class ThingsPanelServer:
         self.server = FastMCP(server_name, host=host, port=port, stateless_http=True, json_response=True)
         self._setup_tools()
         self._setup_prompts()
+        if os.environ.get("THINGSPANEL_MANAGED_HTTP") == "1":
+            self._setup_discovery()
         
+    def _setup_discovery(self):
+        """Keep hosted discovery compact while retaining the same tool handlers."""
+        manager = self.server._tool_manager
+        catalog = dict(manager._tools)
+        manager._tools.clear()
+
+        async def discover_tools(query: str = "", offset: int = 0, limit: int = 20) -> Dict[str, Any]:
+            """Find available tools by name/description; returns their input schemas."""
+            if offset < 0 or not 1 <= limit <= 50:
+                return {"ok": False, "error": "invalid pagination"}
+            matches = [tool for name, tool in catalog.items()
+                       if query.lower() in (name + " " + (tool.description or "")).lower()]
+            return {"ok": True, "total": len(matches), "tools": [
+                {"name": tool.name, "description": tool.description, "inputSchema": tool.parameters}
+                for tool in matches[offset:offset + limit]]}
+
+        async def invoke_tool(name: str, arguments: Dict[str, Any]) -> Any:
+            """Call a discovered tool. Existing identity, confirmation and write controls apply."""
+            tool = catalog.get(name)
+            if tool is None:
+                return {"ok": False, "error": "unknown tool"}
+            return await tool.run(arguments)
+
+        self.server.add_tool(discover_tools)
+        self.server.add_tool(invoke_tool)
+
     def _setup_tools(self):
         """只注册明确核对过的 Encore 接口；不自动回退旧路由。"""
         native = os.environ.get("THINGSPANEL_ENABLE_NATIVE_METADATA", "1") == "1"
@@ -42,7 +70,7 @@ class ThingsPanelServer:
 
     async def _encore_prompt(self) -> str:
         """介绍已核对的 Encore 工具和版本依赖。"""
-        return "使用 tools/list 查看当前可用的 Encore 工具。设备原生功能仅在服务端部署候选版本并明确启用时可用；写入前确认用户意图，失败或结果未知时不要猜测成功。"
+        return "使用 tools/list 查看当前可用的 Encore 工具。设备原生功能需要社区 v1.4.8 或兼容服务；写入前确认用户意图，失败或结果未知时不要猜测成功。"
         
     async def _welcome_prompt(self) -> List[Dict[str, Any]]:
         """欢迎提示"""
