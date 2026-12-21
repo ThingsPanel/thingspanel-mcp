@@ -10,8 +10,10 @@ def main():
     parser = argparse.ArgumentParser(description='ThingsPanel MCP 服务器')
     parser.add_argument('--token', help='Encore 用户令牌（推荐使用环境变量）')
     parser.add_argument('--base-url', help='Encore API 基础 URL')
-    parser.add_argument('--transport', choices=['stdio', 'sse'], default='stdio',
+    parser.add_argument('--transport', choices=['stdio', 'sse', 'streamable-http'], default='stdio',
                       help='传输类型 (默认: stdio)')
+    parser.add_argument('--host', default='127.0.0.1', help='HTTP loopback address; use an authenticated proxy for remote access')
+    parser.add_argument('--port', type=int, default=8000, help='HTTP port (default: 8000)')
     parser.add_argument('--verbose', '-v', action='store_true', help='启用详细日志')
     args = parser.parse_args()
     
@@ -31,5 +33,5 @@ def main():
     config.load_config()
     
     # 创建并运行服务器
-    server = ThingsPanelServer()
+    server = ThingsPanelServer(host=args.host, port=args.port)
     server.run(transport=args.transport)

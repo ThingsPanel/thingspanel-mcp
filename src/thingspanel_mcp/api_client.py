@@ -1,4 +1,5 @@
 # src/thingspanel_mcp/api_client.py
+import os
 import httpx
 import logging
 import json
@@ -59,7 +60,16 @@ class ThingsPanelClient:
         configured API prefix lets local Vite proxy URLs and direct server URLs
         use the same manifest.
         """
-        credentials = config.get_profile(profile)
+        if os.environ.get("THINGSPANEL_MANAGED_HTTP") == "1":
+            from .request_identity import bearer_token
+            if profile != "default" or service != "encore":
+                raise ValueError("Managed HTTP only permits the request identity and Encore service")
+            request_token = bearer_token.get()
+            if not request_token:
+                raise ValueError("Missing request identity")
+            credentials = {"thingspanel_token": request_token}
+        else:
+            credentials = config.get_profile(profile)
         if service == "thingspanel":
             base_url = self.base_url
             api_prefix = config.api_prefix
@@ -85,7 +95,7 @@ class ThingsPanelClient:
             except ValueError:
                 is_loopback = False
             if (target.scheme not in ("http", "https") or not target.hostname or target.username or target.password
-                    or target.query or target.fragment or (target.scheme == "http" and not is_loopback)):
+                    or target.query or target.fragment or (target.scheme == "http" and not is_loopback and os.environ.get("THINGSPANEL_MANAGED_HTTP") != "1")):
                 raise ValueError("Encore 地址必须是 HTTPS，只有本机回环地址可使用 HTTP")
         elif service == "thingsvis":
             base_url = config.thingsvis_base_url

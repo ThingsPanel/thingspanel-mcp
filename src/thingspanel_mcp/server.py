@@ -17,9 +17,13 @@ logger = logging.getLogger(__name__)
 class ThingsPanelServer:
     """ThingsPanel MCP 服务器"""
     
-    def __init__(self, server_name: str = "ThingsPanel"):
+    def __init__(self, server_name: str = "ThingsPanel", *, host: str = "127.0.0.1", port: int = 8000):
         """初始化ThingsPanel MCP服务器"""
-        self.server = FastMCP(server_name)
+        if os.environ.get("THINGSPANEL_MANAGED_HTTP") != "1" and host not in {"127.0.0.1", "::1", "localhost"}:
+            raise ValueError("MCP HTTP must bind to loopback; expose it through an authenticated platform proxy")
+        if not 1 <= port <= 65535:
+            raise ValueError("MCP port must be between 1 and 65535")
+        self.server = FastMCP(server_name, host=host, port=port, stateless_http=True, json_response=True)
         self._setup_tools()
         self._setup_prompts()
         
@@ -73,6 +77,15 @@ class ThingsPanelServer:
         from .config import config
         config.load_config()
         
+        if os.environ.get("THINGSPANEL_MANAGED_HTTP") == "1":
+            if transport != "streamable-http" or not config.encore_base_url:
+                raise ValueError("Managed HTTP requires streamable-http and Encore URL")
+            import uvicorn
+            from .request_identity import BearerIdentityMiddleware
+            uvicorn.run(BearerIdentityMiddleware(self.server.streamable_http_app()),
+                        host=self.server.settings.host, port=self.server.settings.port)
+            return
+
         if not self.check_configuration():
             logger.error("配置不完整：请设置 THINGSPANEL_ENCORE_BASE_URL 与 THINGSPANEL_TOKEN")
             return
