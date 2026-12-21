@@ -15,11 +15,11 @@ def setup_config(monkeypatch):
     monkeypatch.setattr(config, "profiles", {"default": {"thingspanel_token": "test-token"}})
 
 
-def test_default_server_registers_encore_without_legacy_or_candidate(monkeypatch):
+def test_default_server_registers_formal_native_without_legacy(monkeypatch):
     monkeypatch.delenv("THINGSPANEL_ENABLE_NATIVE_METADATA", raising=False)
     names = {tool.name for tool in ThingsPanelServer().server._tool_manager.list_tools()}
     assert "encore_thingmodel_list" in names
-    assert "encore_device_list" not in names
+    assert "encore_device_list" in names
     assert "list_devices" not in names
     assert "send_device_command" not in names
 

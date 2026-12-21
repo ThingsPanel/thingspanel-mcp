@@ -29,7 +29,7 @@ class ThingsPanelServer:
         
     def _setup_tools(self):
         """只注册明确核对过的 Encore 接口；不自动回退旧路由。"""
-        native = os.environ.get("THINGSPANEL_ENABLE_NATIVE_METADATA") == "1"
+        native = os.environ.get("THINGSPANEL_ENABLE_NATIVE_METADATA", "1") == "1"
         self.focused_tool_count = register_encore_focused_tools(self.server, include_native=native)
         self.api_tool_count = register_api_tools(self.server, manifest=load_encore_manifest())
         self.asset_tool_count = register_encore_asset_tools(self.server) if native else 0

@@ -22,7 +22,7 @@ def test_unique_explicit_operations_and_source_versions():
         assert op["method"] in {"GET", "POST", "PUT", "PATCH", "DELETE"}
         assert op["path"].startswith(("/api/v2/", "/v1/"))
         assert set(op["path_parameters"]) == set(re.findall(r":([A-Za-z][A-Za-z0-9_]*)", op["path"]))
-        assert op["source_ref"].startswith(("7f694779", "d4e0540b"))
+        assert op["source_ref"].startswith(("7f694779", "d4e0540b", "v1.4.8"))
         assert op["availability"] in {"community_main", "metadata_candidate", "community_optional"}
         assert op["enabled"] == (op["availability"] == "community_main")
         assert not op["destructive"] or op["write"]
@@ -31,7 +31,7 @@ def test_unique_explicit_operations_and_source_versions():
         if op["idempotency_location"] == "body":
             assert op["idempotency_field"] == "request_id"
         if op["requires_if_match"]:
-            assert op["availability"] == "metadata_candidate" and op["write"]
+            assert op["source_ref"].startswith("v1.4.8") and op["write"]
 
 
 def test_no_internal_endpoints_or_unsupported_native_enablement():
@@ -59,7 +59,7 @@ def test_automation_idempotency_and_admin_instance_paths():
 def test_candidate_sensitive_and_non_json_boundaries():
     document = json.loads(MANIFEST.read_text(encoding="utf-8"))
     operations = {op["tool_name"]: op for op in document["operations"]}
-    candidate = [op for op in operations.values() if op["availability"] == "metadata_candidate"]
+    candidate = [op for op in operations.values() if op["source_ref"].startswith("v1.4.8")]
     assert len(candidate) == 63
     assert operations["encore_device_credentials"]["sensitive_response"]
     assert operations["encore_device_credential_create"]["sensitive_response"]

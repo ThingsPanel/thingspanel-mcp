@@ -23,7 +23,7 @@ def test_real_stdio_server_handshake_and_tool_inventory():
                 names = {tool.name for tool in (await session.list_tools()).tools}
                 assert "encore_thingmodel_list" in names
                 assert "encore_notification_send" in names
-                assert "encore_device_list" not in names
+                assert "encore_device_list" in names
                 assert "send_device_command" not in names
                 assert len(names) > 40
     asyncio.run(check())

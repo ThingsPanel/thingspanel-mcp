@@ -1081,15 +1081,15 @@
         "gatewayScope"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_get",
@@ -1101,15 +1101,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_statistics",
@@ -1144,15 +1144,15 @@
         "gatewayScope"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备统计",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_statistics.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_readings",
@@ -1174,15 +1174,15 @@
         "window"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备数据",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_runtime_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_runtime",
@@ -1194,15 +1194,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取运行状态",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_runtime_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_commands",
@@ -1223,15 +1223,15 @@
         "labelContains"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出命令记录",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_command_execution.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_command_get",
@@ -1244,15 +1244,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取命令执行结果",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_command_execution.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_groups",
@@ -1267,15 +1267,15 @@
         "pageSize"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_groups_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_template_binding",
@@ -1287,15 +1287,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备绑定模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_template_binding_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_list",
@@ -1312,15 +1312,15 @@
         "sort"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_get",
@@ -1332,15 +1332,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_tree",
@@ -1353,15 +1353,15 @@
         "maxDepth"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取分组树",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_members",
@@ -1378,15 +1378,15 @@
         "includeDescendants"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取分组成员",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_group_members_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_list",
@@ -1407,15 +1407,15 @@
         "sort"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出接入模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_get",
@@ -1427,15 +1427,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取接入模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_references",
@@ -1450,15 +1450,15 @@
         "pageSize"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取模板引用",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_references.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_metadata_operation",
@@ -1470,15 +1470,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询元数据操作",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_operation.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_create",
@@ -1488,15 +1488,15 @@
       "path_parameters": [],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_write_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_update",
@@ -1508,15 +1508,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_write_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_delete",
@@ -1528,15 +1528,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_delete.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_command_send",
@@ -1548,15 +1548,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "发送设备命令",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_command_execution.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_create",
@@ -1566,15 +1566,15 @@
       "path_parameters": [],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_update",
@@ -1586,15 +1586,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_delete",
@@ -1606,15 +1606,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除设备分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_delete.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_move",
@@ -1626,15 +1626,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "移动分组",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_read_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_add_members",
@@ -1646,15 +1646,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "添加分组成员",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_members_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_group_remove_members",
@@ -1666,15 +1666,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "移除分组成员",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/group_members_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_create",
@@ -1684,15 +1684,15 @@
       "path_parameters": [],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建接入模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_write_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_update",
@@ -1704,15 +1704,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新接入模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_write_raw.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_access_template_delete",
@@ -1724,15 +1724,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除接入模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_delete.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_connection_providers",
@@ -1745,15 +1745,15 @@
         "pageSize"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出连接器目录",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/l3-core/connectorcatalog/provider_catalog_api.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_file_asset_get",
@@ -1765,15 +1765,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取文件资产",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/fileassets/api.go",
-      "availability": "metadata_candidate",
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main",
       "sensitive_response": true
     },
     {
@@ -1789,15 +1789,15 @@
         "pageSize"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备凭据",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_credential_read.go",
-      "availability": "metadata_candidate",
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main",
       "sensitive_response": true
     },
     {
@@ -1808,15 +1808,15 @@
       "path_parameters": [],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验设备编号",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_number_check.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_bind_template",
@@ -1828,15 +1828,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更改设备模板绑定",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_template_binding_write.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_diagnostics",
@@ -1852,15 +1852,15 @@
         "recentFailureLimit"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备诊断",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_diagnostics.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_processing_script_test",
@@ -1870,15 +1870,15 @@
       "path_parameters": [],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "测试设备处理脚本",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_processing_script.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_connection_info",
@@ -1890,15 +1890,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备连接信息",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_connection_info.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulator_profile_get",
@@ -1910,15 +1910,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取模拟器配置",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulator_profile_update",
@@ -1930,15 +1930,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新模拟器配置",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulator_session_create",
@@ -1950,15 +1950,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "开启模拟会话",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulator_session_close",
@@ -1971,15 +1971,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "结束模拟会话",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulation_run",
@@ -1991,15 +1991,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "执行设备模拟",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulation_run_get",
@@ -2012,15 +2012,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备模拟结果",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_simulator_config_get",
@@ -2032,15 +2032,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备模拟配置",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_simulator.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_gateway_get",
@@ -2052,15 +2052,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备网关关系",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_gateway_membership_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_template_validate",
@@ -2072,15 +2072,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验设备模板配置",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_validation.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_debug_session_create",
@@ -2092,15 +2092,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "开始调试会话",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_debug_session.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_debug_session_stop",
@@ -2113,15 +2113,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "结束调试会话",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_debug_session.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_debug_logs",
@@ -2139,15 +2139,15 @@
         "direction"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备调试日志",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_debug_session.go",
-      "availability": "metadata_candidate",
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main",
       "sensitive_response": true
     },
     {
@@ -2160,15 +2160,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备凭据",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_credential_write.go",
-      "availability": "metadata_candidate",
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main",
       "sensitive_response": true
     },
     {
@@ -2181,15 +2181,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "复制设备模板",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_template_copy.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_state_update",
@@ -2201,15 +2201,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备管理状态",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_administrative_state_write.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_number_change",
@@ -2221,15 +2221,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "修改设备编号",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_renumber.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_credential_rotate",
@@ -2242,15 +2242,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "轮换设备凭据",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_credential_lifecycle.go",
-      "availability": "metadata_candidate",
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main",
       "sensitive_response": true
     },
     {
@@ -2264,15 +2264,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "撤销设备凭据",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_credential_lifecycle.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_status_history",
@@ -2290,15 +2290,15 @@
         "connectivity"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备状态历史",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_status_history.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_command_cancel",
@@ -2311,15 +2311,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": true,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "取消设备命令",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_command_cancellation.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_reading_export",
@@ -2331,15 +2331,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建数据导出任务",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_reading_export.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_reading_export_get",
@@ -2351,15 +2351,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询数据导出任务",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_reading_export.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_state_get",
@@ -2371,15 +2371,15 @@
       ],
       "query_parameters": [],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备管理状态",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_device_administrative_state_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_gateway_set",
@@ -2391,15 +2391,15 @@
       ],
       "query_parameters": [],
       "body_required": true,
-      "enabled": false,
+      "enabled": true,
       "write": true,
       "destructive": false,
       "requires_idempotency": true,
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更改网关关系",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_gateway_membership_write.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_subdevices",
@@ -2415,15 +2415,15 @@
         "search"
       ],
       "body_required": false,
-      "enabled": false,
+      "enabled": true,
       "write": false,
       "destructive": false,
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取子设备",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_subdevices_read.go",
-      "availability": "metadata_candidate"
+      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "availability": "community_main"
     },
     {
       "tool_name": "encore_device_effective_rules",
