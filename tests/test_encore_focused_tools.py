@@ -17,7 +17,7 @@ class Recorder:
 
 def manager(client):
     server = FastMCP("encore-focused-test")
-    assert register_encore_focused_tools(server, client) == 9
+    assert register_encore_focused_tools(server, client) == 12
     return server._tool_manager
 
 
@@ -93,3 +93,9 @@ def test_latest_telemetry_and_events_use_distinct_query_modes():
     assert client.calls[-1]["query"]["latestOnly"] == "true"
     assert call(m, "encore_list_device_readings", {"device_id": "d1", "kind": "event"})["ok"]
     assert "latestOnly" not in client.calls[-1]["query"]
+
+
+def test_legacy_read_name_uses_formal_native_route():
+    client = Recorder()
+    call(manager(client), "list_devices", {"search": "sensor", "page": 2, "page_size": 10})
+    assert client.calls[-1]["endpoint"] == "/api/v2/devices"
