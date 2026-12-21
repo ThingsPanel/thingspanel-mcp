@@ -2,7 +2,13 @@
 
 # ThingsPanel MCP：Encore 迁移开发版
 
-此分支是 `0.2.0.dev0` 开发候选，尚未发布。它从源码核对的 Encore API 注册 MCP 工具；旧版 0.1.11 的 378 个旧接口工具不再默认注册。迁移状态、未完成项和测试结果见 [任务清单](ENCORE_MIGRATION_TASKS.md)。
+此分支是 `0.2.0` 开发候选，尚未发布。它从源码核对的 Encore API 注册 MCP 工具；旧版 0.1.11 的 378 个旧接口工具不再默认注册。迁移状态、未完成项和测试结果见 [任务清单](ENCORE_MIGRATION_TASKS.md)。
+
+## 社区托管接入
+
+需要包含 MCP 服务的配套安装包。超管在资源中心的插件页安装并检查状态。客户端选择 Streamable HTTP，地址为 https://平台域名/api/v1/mcp。使用个人会话令牌进行 Bearer 认证，令牌过期后重新登录。请勿把令牌发给模型。查询设备请用租户管理员身份，平台超管没有默认租户权限。
+
+先通过 discover_tools 查询工具与参数，再用 invoke_tool 传入工具名称和参数。卸载会关闭平台入口，配套容器仍由安装包管理。
 
 ## 安装与配置
 
@@ -17,7 +23,7 @@ thingspanel-mcp --transport stdio
 
 MCP STDIO 的 stdout 用于协议消息，请使用宿主安全注入凭据，不要把令牌写进仓库。Encore 必须显式配置服务地址；HTTPS 为默认要求，仅本机回环允许 HTTP。`--base-url` 指定 Encore 地址，`--token` 可用但不建议在命令行历史暴露令牌。命名 profile 沿用本项目的配置方式，租户由令牌和服务端授权确定。
 
-服务默认注册 Community 主线 `7f694779` 的已核对工具。设备、接入模板和分组的原生 `/api/v2` 依赖候选 `d4e0540b` 或兼容版本完成部署，确认后才能设置 `THINGSPANEL_ENABLE_NATIVE_METADATA=1`。开关只启用对应工具，不能部署后端，也不会向旧 API 回退。
+社区 v1.4.8 已包含核对过的 63 条原生设备接口。默认注册设备、接入模板和分组等工具。设置 THINGSPANEL_ENABLE_NATIVE_METADATA=0 仅关闭专用辅助工具，仍可使用通用原生接口。
 
 Northbound 数据转发工具同样默认关闭；只有确认服务已构建并部署后才设置 `THINGSPANEL_ENABLE_NORTHBOUND=1`。单独打开开关不会让服务自动进入发行镜像。
 
