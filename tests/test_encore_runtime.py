@@ -20,7 +20,7 @@ def test_default_server_registers_formal_native_without_legacy(monkeypatch):
     names = {tool.name for tool in ThingsPanelServer().server._tool_manager.list_tools()}
     assert "encore_thingmodel_list" in names
     assert "encore_device_list" in names
-    assert "list_devices" not in names
+    assert "list_devices" in names
     assert "send_device_command" not in names
 
 

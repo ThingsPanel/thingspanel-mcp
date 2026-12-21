@@ -111,11 +111,23 @@ def register_encore_focused_tools(server: FastMCP, client: Optional[ThingsPanelC
         """读取物模型当前资源。"""
         return await read("/api/v2/thing-models/:modelID/resources", "已读取物模型资源。", path_params={"modelID": model_id}, profile=profile)
 
+    async def list_devices(search: Optional[str] = None, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
+        """Legacy name: reads formal native devices; returns the Encore result envelope."""
+        return await encore_list_devices(page=page, page_size=page_size, search=search)
+
+    async def get_device_detail(device_id: str) -> Dict[str, Any]:
+        """Legacy name: reads formal native device details; returns the Encore result envelope."""
+        return await encore_get_device(device_id)
+
+    async def check_device_status(device_id: str) -> Dict[str, Any]:
+        """Legacy name: returns upstream runtime state without guessing online/offline."""
+        return await encore_get_device_runtime_state(device_id)
+
     tools = [encore_list_thing_models, encore_get_thing_model,
              encore_list_thing_model_versions, encore_get_thing_model_version,
              encore_get_thing_model_resources]
     if include_native:
-        tools = [encore_list_devices, encore_get_device, encore_get_device_runtime_state,
+        tools = [list_devices, get_device_detail, check_device_status, encore_list_devices, encore_get_device, encore_get_device_runtime_state,
                  encore_list_device_readings] + tools
     for tool in tools:
         tool.__annotations__["return"] = EncoreToolResult
