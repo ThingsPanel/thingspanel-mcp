@@ -4,21 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thingspanel-mcp"
-version = "0.1.11"
+version = "0.2.0"
 description = "MCP server for ThingsPanel IoT platform"
 readme = "README.md"
 authors = [
     { name = "ThingsPanel", email = "info@thingspanel.com" }
 ]
 license = {file = "LICENSE"}
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "mcp>=1.2.0,<2.0.0",
+    "mcp>=1.12.0,<2.0.0",
     "httpx>=0.23.0",
     "websockets>=13.0",
 ]
@@ -36,4 +36,4 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-thingspanel_mcp = ["api_manifest.json"]
+thingspanel_mcp = ["api_manifest.json", "encore_manifest.json"]
