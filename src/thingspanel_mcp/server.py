@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Union
 from mcp.server.fastmcp import FastMCP, Context
 from .config import config
+from .community_tools import register_community_tools
 from .tools import device_tools, telemetry_tools, dashboard_tools, control_tools
 from .prompts import common_prompts
 from .api_tools import register_api_tools, load_encore_manifest
@@ -62,6 +63,7 @@ class ThingsPanelServer:
         self.api_tool_count = register_api_tools(self.server, manifest=load_encore_manifest())
         self.asset_tool_count = register_encore_asset_tools(self.server) if native else 0
         self.control_tool_count = register_encore_control_tools(self.server) if native else 0
+        self.community_tool_count = register_community_tools(self.server)
         
     def _setup_prompts(self):
         """设置预定义提示"""

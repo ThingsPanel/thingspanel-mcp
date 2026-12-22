@@ -20,6 +20,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
 from .config import config
+from .gateway import gateway_path
 from .encore_result import EncoreToolResult
 
 UPLOAD_LIMIT = 10 * 1024 * 1024
@@ -82,7 +83,7 @@ class EncoreAssetClient:
                     return {"ok": False, "summary": "图片须为不超过 10 MiB 的非空普通文件。", "error": {"type": "invalid_file"}}
                 async with httpx.AsyncClient(transport=self.transport, follow_redirects=False, trust_env=False, timeout=30) as http:
                     started = True
-                    async with http.stream("POST", base + "/api/v2/file-assets", headers={"Authorization": "Bearer " + token, "Idempotency-Key": key, "Accept": "application/json"},
+                    async with http.stream("POST", base + gateway_path("/api/v2/file-assets"), headers={"Authorization": "Bearer " + token, "Idempotency-Key": key, "Accept": "application/json"},
                                            data={"purpose": "template-image"}, files={"file": (Path(file_path).name, _BoundedFile(file), "application/octet-stream")}) as response:
                         if response.status_code >= 500 or 300 <= response.status_code < 400:
                             return {"ok": False, "summary": "上传结果未知；先查询，并仅用相同幂等键重试。", "status": response.status_code, "error": {"type": "outcome_unknown"}}
@@ -121,7 +122,7 @@ class EncoreAssetClient:
             if os.path.lexists(target):
                 return {"ok": False, "summary": "目标文件已存在，不会覆盖。", "error": {"type": "destination_exists"}}
             async with httpx.AsyncClient(transport=self.transport, follow_redirects=False, trust_env=False, timeout=30) as http:
-                async with http.stream("GET", base + "/api/v2/metadata-downloads/" + quote(download_id, safe=""), headers={"Authorization": "Bearer " + token}) as response:
+                async with http.stream("GET", base + gateway_path("/api/v2/metadata-downloads/") + quote(download_id, safe=""), headers={"Authorization": "Bearer " + token}) as response:
                     if response.status_code != 200:
                         return {"ok": False, "summary": "下载服务未返回文件。", "status": response.status_code, "error": {"type": "http_error"}}
                     match = _HASH.fullmatch(response.headers.get("ETag", ""))

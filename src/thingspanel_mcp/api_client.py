@@ -9,6 +9,7 @@ import ipaddress
 from pathlib import Path
 from typing import Dict, Any, Optional, List, Union
 from .config import config
+from .gateway import gateway_path
 
 logger = logging.getLogger(__name__)
 
@@ -135,6 +136,8 @@ class ThingsPanelClient:
             return quote(str(params[key]), safe="")
 
         endpoint = re.sub(r":([A-Za-z0-9_]+)|\*([A-Za-z0-9_]+)", replace_path_parameter, endpoint)
+        if service == "encore":
+            endpoint = gateway_path(endpoint)
         url = f"{base_url.rstrip('/')}/{endpoint.lstrip('/')}"
 
         headers = {"Accept": "application/json"}
@@ -209,6 +212,15 @@ class ThingsPanelClient:
             try:
                 data = response.json()
             except ValueError:
+                if service == "encore":
+                    return {
+                        "ok": False, "status": response.status_code,
+                        "error": {
+                            "type": "outcome_unknown" if outcome_sensitive else "invalid_response",
+                            "message": ("写请求未返回 JSON，请先查询结果，避免重复写入" if outcome_sensitive
+                                        else "服务未返回 JSON，请检查网关路径和登录状态"),
+                        },
+                    }
                 data = response.text
             if service == "thingspanel" and isinstance(data, dict) and data.get("code") is not None:
                 try:
