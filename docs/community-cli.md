@@ -1,6 +1,6 @@
 # 社区工具与 tpctl
 
-0.2.1rc1 为独立 MCP 增加可选的 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
+0.3.0rc1 为独立 MCP 增加可选的 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
 
 ## 独立客户端
 
@@ -32,3 +32,15 @@ printf '%s' '{"query":{"page":1,"page_size":20}}' | tpctl --dry-run invoke commu
 原有 155 个接口以本仓库 encore_manifest.json 为准。设备状态历史在社区版仅接收 from，加载时移除不受服务支持的 to。社区扩展清单从社区后端 cli/tpctl-go 的 tpctl capabilities --export-community 生成。更新前查看差异，在后端 CLI 目录运行 python3 check_mcp.py CLI可执行文件 MCP仓库目录。打包时将两份清单放入 Python 包。运行时不需要启动 CLI 子进程。
 
 community_plugin_install 可传 idempotency_key，使用 8 至 128 位英文字母、数字或 ._:-。仅通过 Idempotency-Key 请求头发送。结果未知时先查安装状态。
+
+## 机房项目工具
+
+0.3.0rc1 在单用户 stdio 下可选调用已安装的 tpctl。托管、SSE 和 HTTP 不注册这三个工具。每个租户使用独立的进程、工作目录和凭据。此桥接版本要求 POSIX 文件权限。它不依赖 82 个社区工具的开关。
+
+1. 运维人员将已核验的 tpctl 固定在受信绝对路径，文件由当前用户或 root 所有，不允许组或其他人写入，不使用软链接。准备当前用户独占的项目目录（0700）。运行 `tpctl room init > room-a.json`，设为 0600 并填写授权私网设备参数。文件名必须与项目名一致，如 `room-a.json`。保留同目录的 `room-a.json.state.json` 及其 0600 权限。不要在运行期间改动配置或二进制文件。
+2. 为 stdio 宿主设置 `THINGSPANEL_ENABLE_ROOM=1`、`THINGSPANEL_TPCTL_PATH` 和 `THINGSPANEL_ROOM_DIR`（均为绝对路径）。`THINGSPANEL_COMMUNITY_BASE_URL`、`THINGSPANEL_ENCORE_BASE_URL`、`TPCTL_AUX_BASE_URL` 指向同一社区入口，不带结尾斜线。通过安全环境注入 `THINGSPANEL_TOKEN` 和 `TPCTL_THINGSVIS_TOKEN`。首次建议设置 `TPCTL_READ_ONLY=1`，只看计划和复核结果。
+3. 调用 `room_plan`，参数为 `{"project":"room-a"}`。核实地址、站号、阈值及资源范围。计划离线生成，不会检查平台或设备连通性。
+4. 获得用户批准且宿主允许写入后，在同一进程调用 `room_apply`，参数为 `{"project":"room-a","confirmed":true,"plan_hash":"从计划结果复制"}`。计划只可提交一次。项目或状态发生变化须重新预览。创建的是禁用高温告警草稿，不会启用告警。
+5. 调用 `room_verify`，参数为 `{"project":"room-a"}`。CLI 先校验入口、实际租户与项目状态，再复查采集、规则及大屏。单次调用上限 240 秒。遇到 outcome_unknown，先核对远端与本地状态，禁止直接重试或删除锁。若校验失败，可由运维人员在同一受信目录使用 tpctl 查看详细原因。
+
+工具参数不能指定路径、租户、令牌或替换配置。服务只向子进程传递所需变量，不会回传本地状态路径或原始错误文本。

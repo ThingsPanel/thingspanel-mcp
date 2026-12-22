@@ -6,6 +6,7 @@ from typing import Dict, Any, List, Optional, Union
 from mcp.server.fastmcp import FastMCP, Context
 from .config import config
 from .community_tools import register_community_tools
+from .room_tools import register_room_tools
 from .tools import device_tools, telemetry_tools, dashboard_tools, control_tools
 from .prompts import common_prompts
 from .api_tools import register_api_tools, load_encore_manifest
@@ -121,4 +122,6 @@ class ThingsPanelServer:
             return
         
         logger.info(f"ThingsPanel MCP 服务器启动，使用 {transport} 传输")
+        if transport == "stdio":
+            register_room_tools(self.server)
         self.server.run(transport=transport)
