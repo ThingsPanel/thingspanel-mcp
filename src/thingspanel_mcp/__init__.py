@@ -14,4 +14,4 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 __all__ = ['ThingsPanelServer', 'config']
 
 # 版本信息
-__version__ = '0.3.0rc2'
+__version__ = '0.3.0'
