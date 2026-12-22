@@ -22,8 +22,16 @@ if mode == "plan":
     print(json.dumps(dict(ok=True, offline=True, project=json.load(open(sys.argv[4])), state=sys.argv[4])))
 else:
     assert os.environ["TPCTL_TOKEN"] == "user-only"
-    assert (mode == "apply") == ("--confirm" in sys.argv)
-    print(json.dumps(dict(ok=True, command="room."+mode, stage="verified", data="vis-only")))
+    write = "--confirm" in sys.argv
+    assert write == (os.environ["TPCTL_READ_ONLY"] == "0")
+    if mode in ("rollback", "events"):
+        assert not {"TPCTL_THINGSVIS_TOKEN", "TPCTL_AUX_BASE_URL"}.intersection(os.environ)
+    if mode == "events":
+        assert sys.argv[5:] == ["--episode", "ep-1"]
+    stage = {"arm":"armed" if write else "arm-plan",
+             "rollback":"rolled-back" if write else "rollback-plan",
+             "events":"events"}.get(mode,"verified")
+    print(json.dumps(dict(ok=True, command="room."+mode, stage=stage, data="vis-only")))
 """)
     cli.chmod(0o700)
     spec = tmp_path / "room-a.json"
@@ -40,7 +48,7 @@ else:
     monkeypatch.setattr(rt.config, "encore_base_url", base)
     monkeypatch.setattr(rt.config, "profiles", {"default": {"thingspanel_token": "user-only"}})
     server = FastMCP("test")
-    assert rt.register_room_tools(server) == 3
+    assert rt.register_room_tools(server) == 6
 
     def call(mode, project="room-a", **args):
         return asyncio.run(server._tool_manager.call_tool("room_" + mode, dict(project=project, **args)))
@@ -93,3 +101,37 @@ def test_room_timeout(room, monkeypatch):
     plan = call("plan")
     monkeypatch.setattr(rt, "TIMEOUT", 0)
     assert call("apply", confirmed=True, plan_hash=plan["plan_hash"])["error"] == "outcome_unknown"
+
+
+@pytest.mark.parametrize("mode", ["arm", "rollback"])
+def test_room_online_approval(room, mode, monkeypatch):
+    call, spec = room
+    spec.write_text(json.dumps(dict(json.loads(spec.read_text()), notifyPolicyId="group", notifyRevision=2)))
+    other = call("plan")["plan_hash"]
+    if mode == "rollback":
+        monkeypatch.delenv("TPCTL_AUX_BASE_URL")
+    assert call(mode, confirmed=True, plan_hash=other)["error"] == "plan_required"
+    preview = call(mode)
+    assert preview["stage"] == mode + "-plan"
+    args = dict(confirmed=True, plan_hash=preview["plan_hash"])
+    monkeypatch.setenv("TPCTL_READ_ONLY", "1")
+    assert call(mode, **args)["error"] == "read_only"
+    monkeypatch.setenv("TPCTL_READ_ONLY", "0")
+    assert call(mode, **args)["ok"]
+    assert call(mode, **args)["error"] == "plan_required"
+    args["plan_hash"] = call(mode)["plan_hash"]
+    state = spec.with_name(spec.name + ".state.json")
+    state.write_text("{}")
+    state.chmod(0o600)
+    assert call(mode, **args)["error"] == "plan_required"
+
+
+def test_room_events_and_policy_validation(room):
+    call, spec = room
+    assert call("events", episode="ep-1")["ok"]
+    assert not call("events", episode="../other")["ok"]
+    base = json.loads(spec.read_text())
+    for patch in (dict(notifyRevision=1), dict(notifyPolicyId="group"),
+                  dict(notifyPolicyId="group", notifyRevision=True), dict(notifyPolicyId="a/b", notifyRevision=1)):
+        spec.write_text(json.dumps(dict(base, **patch)))
+        assert not call("plan")["ok"]
