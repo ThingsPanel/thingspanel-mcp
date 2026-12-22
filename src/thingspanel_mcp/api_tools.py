@@ -27,6 +27,10 @@ def load_api_manifest(path: Optional[Path] = None) -> Dict[str, Any]:
 
 def load_encore_manifest() -> Dict[str, Any]:
     data = load_api_manifest(Path(__file__).with_name("encore_manifest.json"))
+    for op in data["operations"]:
+        if op["tool_name"] == "encore_device_status_history":
+            # The Community history adapter rejects an upper bound.
+            op["query_parameters"] = [key for key in op["query_parameters"] if key != "to"]
     enable_native = os.environ.get("THINGSPANEL_ENABLE_NATIVE_METADATA") == "1"
     enable_northbound = os.environ.get("THINGSPANEL_ENABLE_NORTHBOUND") == "1"
     data["operations"] = [dict(op, enabled=True) if ((enable_native and op.get("availability") == "metadata_candidate") or

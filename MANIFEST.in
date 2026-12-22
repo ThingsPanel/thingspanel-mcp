@@ -1,1 +1,3 @@
 include README_CN.md
+
+include src/thingspanel_mcp/community_manifest.json

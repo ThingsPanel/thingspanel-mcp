@@ -46,6 +46,8 @@ def test_encore_header_body_etag_and_unknown_write(monkeypatch):
     seen = []
     def handler(request):
         seen.append(request)
+        if request.url.path.endswith("/html"):
+            return httpx.Response(200, text="<html>login-form</html>")
         if request.url.path.endswith("/timeout"):
             raise httpx.ReadTimeout("fixture timeout", request=request)
         if request.url.path.endswith("/server-error"):
@@ -59,6 +61,10 @@ def test_encore_header_body_etag_and_unknown_write(monkeypatch):
         assert seen[-1].headers["idempotency-key"] == "update-key-1"
         assert seen[-1].headers["if-match"] == '"rev-1"'
         assert "x-tenant-id" not in seen[-1].headers
+        for method, expected in (("GET", "invalid_response"), ("POST", "outcome_unknown")):
+            result = await client.request_api("encore", method, "/api/v2/html", outcome_sensitive=method == "POST")
+            assert not result["ok"] and result["error"]["type"] == expected
+            assert "login-form" not in str(result)
         failed = await client.request_api("encore", "POST", "/api/v2/timeout", body={}, outcome_sensitive=True)
         assert failed["error"]["type"] == "outcome_unknown"
         failed = await client.request_api("encore", "POST", "/api/v2/server-error", body={}, outcome_sensitive=True)

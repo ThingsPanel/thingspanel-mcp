@@ -1,0 +1,1555 @@
+{
+  "operations": [
+    {
+      "body_required": false,
+      "cli_name": "plugin.catalog",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/plugin/catalog",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "平台管理员查看可安装插件、配置字段和当前安装状态",
+      "tool_name": "community_plugin_catalog",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/plugin/installs",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "列出插件安装实例和健康状态",
+      "tool_name": "community_plugin_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.get",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/plugin/installs/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按安装实例 ID 查询插件状态、步骤和事件",
+      "tool_name": "community_plugin_get",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "plugin.install",
+      "destructive": false,
+      "example_body": {
+        "plugin_id": "{pluginID}",
+        "config": {}
+      },
+      "method": "POST",
+      "path": "/api/v1/plugin/installs",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "plugin_id"
+      ],
+      "required_query": [],
+      "summary": "从目录安装插件，按目录 fields 提供字符串配置，提交后用 plugin get 核对状态",
+      "tool_name": "community_plugin_install",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "plugin.configure",
+      "destructive": true,
+      "example_body": {
+        "config": {
+          "{fieldName}": "{value}"
+        }
+      },
+      "method": "PUT",
+      "path": "/api/v1/plugin/installs/:id/config",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "config"
+      ],
+      "required_query": [],
+      "summary": "修改插件配置，未提供的密钥保持不变",
+      "tool_name": "community_plugin_configure",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.enable",
+      "destructive": false,
+      "method": "POST",
+      "path": "/api/v1/plugin/installs/:id/enable",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "启用已安装插件",
+      "tool_name": "community_plugin_enable",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.disable",
+      "destructive": true,
+      "method": "POST",
+      "path": "/api/v1/plugin/installs/:id/disable",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "停用插件，可能中断采集",
+      "tool_name": "community_plugin_disable",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.retry",
+      "destructive": true,
+      "method": "POST",
+      "path": "/api/v1/plugin/installs/:id/retry",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看失败事件并排除原因后重试插件操作",
+      "tool_name": "community_plugin_retry",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "plugin.uninstall",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/plugin/installs/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "卸载插件实例，先检查依赖设备",
+      "tool_name": "community_plugin_uninstall",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "algorithm.catalog",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/algorithms",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看算法目录与租户安装情况，企业算法仅展示",
+      "tool_name": "community_algorithm_catalog",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "algorithm.install",
+      "destructive": false,
+      "example_body": {
+        "algorithm_id": "moving-average"
+      },
+      "method": "POST",
+      "path": "/api/v1/algorithms/install",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "algorithm_id"
+      ],
+      "required_query": [],
+      "summary": "为当前租户安装可用算法",
+      "tool_name": "community_algorithm_install",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "algorithm.uninstall",
+      "destructive": true,
+      "example_body": {
+        "algorithm_id": "moving-average"
+      },
+      "method": "POST",
+      "path": "/api/v1/algorithms/uninstall",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "algorithm_id"
+      ],
+      "required_query": [],
+      "summary": "卸载算法，需先移除设备与模板绑定",
+      "tool_name": "community_algorithm_uninstall",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "algorithm.bindings",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/algorithms/bindings",
+      "path_parameters": [],
+      "query_parameters": [
+        "scope",
+        "scope_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "scope",
+        "scope_id"
+      ],
+      "summary": "查询算法绑定，须提供 scope（device 或 template）和 scope_id",
+      "tool_name": "community_algorithm_bindings",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "algorithm.bind",
+      "destructive": false,
+      "example_body": {
+        "scope": "device",
+        "scope_id": "{deviceID}",
+        "algorithm_id": "moving-average",
+        "input_key": "temperature",
+        "output_key": "algo_temperature_mean",
+        "window": 5,
+        "enabled": true
+      },
+      "method": "POST",
+      "path": "/api/v1/algorithms/bindings",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "scope",
+        "scope_id",
+        "algorithm_id",
+        "input_key",
+        "output_key",
+        "window",
+        "enabled"
+      ],
+      "required_query": [],
+      "summary": "保存设备或模板算法绑定，输出点以 algo_ 开头，窗口取 3 到 100",
+      "tool_name": "community_algorithm_bind",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "algorithm.unbind",
+      "destructive": true,
+      "example_body": {
+        "scope": "device",
+        "scope_id": "{deviceID}",
+        "algorithm_id": "moving-average"
+      },
+      "method": "POST",
+      "path": "/api/v1/algorithms/remove",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "scope",
+        "scope_id",
+        "algorithm_id"
+      ],
+      "required_query": [],
+      "summary": "移除指定设备或模板的算法绑定",
+      "tool_name": "community_algorithm_unbind",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "algorithm.logs",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/algorithms/logs",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_id"
+      ],
+      "summary": "按必填 device_id 查询最近 50 条算法运行记录",
+      "tool_name": "community_algorithm_logs",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "market.templates",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/template/market/list",
+      "path_parameters": [],
+      "query_parameters": [
+        "keyword",
+        "category",
+        "sort_by",
+        "page",
+        "page_size"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "搜索设备模板市场，sort_by 可选 latest 或 hottest",
+      "tool_name": "community_market_templates",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "market.template",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/template/market/detail/:market_id",
+      "path_parameters": [
+        "market_id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看市场设备模板详情和版本",
+      "tool_name": "community_market_template",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "market.install-template",
+      "destructive": false,
+      "example_body": {
+        "market_template_id": "{marketTemplateID}",
+        "version": "{exactVersion}",
+        "market_token": "{marketToken}"
+      },
+      "method": "POST",
+      "path": "/api/v1/device/template/market/install",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "market_template_id",
+        "version",
+        "market_token"
+      ],
+      "required_query": [],
+      "summary": "安装指定版本的设备模板，通过受保护的输入提供市场令牌",
+      "tool_name": "community_market_install_template",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "market.publish-template",
+      "destructive": true,
+      "example_body": {
+        "device_config_id": "{deviceConfigID}",
+        "market_name": "机房环境仪",
+        "version": "1.0.0",
+        "market_token": "{marketToken}"
+      },
+      "method": "POST",
+      "path": "/api/v1/device/template/market/publish",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "device_config_id",
+        "market_token"
+      ],
+      "required_query": [],
+      "summary": "向外部市场发布设备配置，先核对公开内容和发布授权",
+      "tool_name": "community_market_publish_template",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "node-red.status",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/applications/node-red",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询 Node-RED 安装状态、版本和管理权限",
+      "tool_name": "community_node_red_status",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "node-red.install",
+      "destructive": false,
+      "method": "POST",
+      "path": "/api/v1/applications/node-red/install",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "为指定部署租户安装托管 Node-RED",
+      "tool_name": "community_node_red_install",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "node-red.configure",
+      "destructive": true,
+      "example_body": {
+        "enabled": true
+      },
+      "method": "PUT",
+      "path": "/api/v1/applications/node-red",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "enabled"
+      ],
+      "required_query": [],
+      "summary": "设置 Node-RED 启用状态，停用可能中断流程",
+      "tool_name": "community_node_red_configure",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "node-red.upgrade",
+      "destructive": true,
+      "method": "POST",
+      "path": "/api/v1/applications/node-red/upgrade",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "升级托管 Node-RED",
+      "tool_name": "community_node_red_upgrade",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "node-red.uninstall",
+      "destructive": true,
+      "example_body": {
+        "keepData": true
+      },
+      "method": "POST",
+      "path": "/api/v1/applications/node-red/uninstall",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "keepData"
+      ],
+      "required_query": [],
+      "summary": "卸载托管 Node-RED 并保留数据，keepData 必须为 true",
+      "tool_name": "community_node_red_uninstall",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "mcp.status",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/mcp/status",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "平台超级管理员查询托管 MCP 的版本、可用性和安装状态",
+      "tool_name": "community_mcp_status",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "mcp.install",
+      "destructive": false,
+      "method": "POST",
+      "path": "/api/v1/mcp/install",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "注册已部署且版本匹配的托管 MCP 服务",
+      "tool_name": "community_mcp_install",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "mcp.uninstall",
+      "destructive": true,
+      "method": "POST",
+      "path": "/api/v1/mcp/uninstall",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "移除托管 MCP 注册，停止平台工具调用入口",
+      "tool_name": "community_mcp_uninstall",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "name",
+        "home_flag"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "分页查询租户首页看板",
+      "tool_name": "community_board_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.home",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/home",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取租户首页看板",
+      "tool_name": "community_board_home",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.get",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取首页看板配置",
+      "tool_name": "community_board_get",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "board.create",
+      "destructive": false,
+      "example_body": {
+        "name": "机房环境监测",
+        "home_flag": "N",
+        "menu_flag": "N"
+      },
+      "method": "POST",
+      "path": "/api/v1/board",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "name",
+        "home_flag"
+      ],
+      "required_query": [],
+      "summary": "创建首页看板，config 为 JSON 字符串，设为首页将替换原首页",
+      "tool_name": "community_board_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "board.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{boardID}",
+        "name": "机房温湿度",
+        "home_flag": "N",
+        "menu_flag": "N"
+      },
+      "method": "PUT",
+      "path": "/api/v1/board",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id"
+      ],
+      "required_query": [],
+      "summary": "更新首页看板，先用 board get 保留原配置",
+      "tool_name": "community_board_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/board/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除首页看板",
+      "tool_name": "community_board_delete",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.trend",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/trend",
+      "path_parameters": [],
+      "query_parameters": [
+        "tenant_id",
+        "start_time",
+        "end_time"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询设备数量及在线趋势，起止时间为 Unix 时间戳",
+      "tool_name": "community_board_trend",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.devices",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/device",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取看板设备信息",
+      "tool_name": "community_board_devices",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.total",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/device/total",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取看板设备总数",
+      "tool_name": "community_board_total",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.tenant",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/tenant",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取看板租户信息",
+      "tool_name": "community_board_tenant",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.tenant-users",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/tenant/user/info",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取看板租户用户统计",
+      "tool_name": "community_board_tenant_users",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "board.tenant-devices",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/board/tenant/device/info",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取看板租户设备统计",
+      "tool_name": "community_board_tenant_devices",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard.menu",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/dashboard-menu/:dashboardId",
+      "path_parameters": [
+        "dashboardId"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询 ThingsVis 大屏菜单绑定",
+      "tool_name": "community_dashboard_menu",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard.set-menu",
+      "destructive": false,
+      "example_body": {
+        "menu_name": "机房环境监测",
+        "sort": 1,
+        "enabled": true
+      },
+      "method": "PUT",
+      "path": "/api/v1/dashboard-menu/:dashboardId",
+      "path_parameters": [
+        "dashboardId"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "menu_name"
+      ],
+      "required_query": [],
+      "summary": "设置大屏菜单名称、顺序和显示状态",
+      "tool_name": "community_dashboard_set_menu",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard.remove-menu",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/dashboard-menu/:dashboardId",
+      "path_parameters": [
+        "dashboardId"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "解除大屏菜单绑定，保留大屏",
+      "tool_name": "community_dashboard_remove_menu",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-template.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/dashboard-templates",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "pageSize",
+        "keyword",
+        "source",
+        "status"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询本地大屏模板及设备绑定角色",
+      "tool_name": "community_dashboard_template_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-template.compatible-devices",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/dashboard-templates/:id/compatible-devices",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按大屏模板角色查询兼容设备，获取 bindingKey 与设备 id",
+      "tool_name": "community_dashboard_template_compatible_devices",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-template.instantiate",
+      "destructive": false,
+      "example_body": {
+        "name": "机房环境监测",
+        "deviceBindings": [
+          {
+            "bindingKey": "{bindingKey}",
+            "localDeviceId": "{deviceID}"
+          }
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/device/dashboard-templates/:id/instances",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "name"
+      ],
+      "required_query": [],
+      "summary": "从本地模板创建机房大屏，按 compatible-devices 返回的角色绑定设备",
+      "tool_name": "community_dashboard_template_instantiate",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "keyword",
+        "category",
+        "sort_by"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "搜索市场大屏模板包",
+      "tool_name": "community_dashboard_market_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.get",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles/:bundleKey",
+      "path_parameters": [
+        "bundleKey"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看大屏模板包详情",
+      "tool_name": "community_dashboard_market_get",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.precheck",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles/:bundleKey/precheck",
+      "path_parameters": [
+        "bundleKey"
+      ],
+      "query_parameters": [
+        "version"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "预检模板包的设备角色与兼容性",
+      "tool_name": "community_dashboard_market_precheck",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.download",
+      "destructive": false,
+      "example_body": {
+        "bundleKey": "{bundleKey}",
+        "version": "{version}",
+        "marketToken": "{marketToken}"
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/bundles/download",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "bundleKey",
+        "version",
+        "marketToken"
+      ],
+      "required_query": [],
+      "summary": "下载市场大屏模板及依赖到租户模板库",
+      "tool_name": "community_dashboard_market_download",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.install",
+      "destructive": false,
+      "example_body": {
+        "bundleKey": "{bundleKey}",
+        "version": "{version}",
+        "marketToken": "{marketToken}",
+        "idempotencyKey": "{operationKey}",
+        "deviceBindings": [
+          {
+            "bindingKey": "{bindingKey}",
+            "localDeviceId": "{deviceID}"
+          }
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/bundles/install",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "bundleKey",
+        "version",
+        "marketToken"
+      ],
+      "required_query": [],
+      "summary": "安装市场模板包，保存原始 idempotencyKey 供结果查询",
+      "tool_name": "community_dashboard_market_install",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.operation",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles/installation-operations",
+      "path_parameters": [],
+      "query_parameters": [
+        "operationKey"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "operationKey"
+      ],
+      "summary": "用原始 operationKey 查询安装结果",
+      "tool_name": "community_dashboard_market_operation",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.installations",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles/installations",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "pageSize",
+        "bundleKey",
+        "status"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询租户模板包安装记录",
+      "tool_name": "community_dashboard_market_installations",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.status",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/bundles/install/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按安装 ID 查询模板包安装进度",
+      "tool_name": "community_dashboard_market_status",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.bind",
+      "destructive": false,
+      "example_body": {
+        "bindingKey": "{bindingKey}",
+        "localDeviceId": "{deviceID}"
+      },
+      "method": "PUT",
+      "path": "/api/v1/device/market/bundles/install/:id/bindings",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "bindingKey",
+        "localDeviceId"
+      ],
+      "required_query": [],
+      "summary": "更新已安装模板包的设备角色绑定",
+      "tool_name": "community_dashboard_market_bind",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.retry",
+      "destructive": false,
+      "example_body": {
+        "installationId": "{id}",
+        "deviceBindings": [
+          {
+            "bindingKey": "{bindingKey}",
+            "localDeviceId": "{deviceID}"
+          }
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/bundles/install/:id/retry",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "installationId"
+      ],
+      "required_query": [],
+      "summary": "重试失败的安装，installationId 应与路径 ID 相同",
+      "tool_name": "community_dashboard_market_retry",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.compensate",
+      "destructive": true,
+      "method": "POST",
+      "path": "/api/v1/device/market/bundles/install/:id/compensate",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "清理安装失败产生的资源",
+      "tool_name": "community_dashboard_market_compensate",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.analyze",
+      "destructive": false,
+      "example_body": {
+        "dashboardId": "{dashboardID}"
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/dashboard-bundles/analyze",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "dashboardId"
+      ],
+      "required_query": [],
+      "summary": "分析大屏引用的设备、字段和模板依赖",
+      "tool_name": "community_dashboard_market_analyze",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.publish",
+      "destructive": false,
+      "example_body": {
+        "bundleKey": "{bundleKey}",
+        "version": "{version}",
+        "marketToken": "{marketToken}",
+        "dashboardId": "{dashboardID}",
+        "name": "机房环境监测",
+        "category": "{category}",
+        "operationKey": "{operationKey}",
+        "deviceRoles": [
+          {
+            "sourceDeviceId": "{deviceID}",
+            "bindingKey": "{bindingKey}",
+            "displayName": "机房环境仪"
+          }
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/dashboard-bundles",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "dashboardId",
+        "bundleKey",
+        "version",
+        "name",
+        "category",
+        "marketToken"
+      ],
+      "required_query": [],
+      "summary": "提交大屏商品至市场审核，先分析设备角色",
+      "tool_name": "community_dashboard_market_publish",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dashboard-market.publication-receipt",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/market/dashboard-bundles/publication-receipts",
+      "path_parameters": [],
+      "query_parameters": [
+        "operationKey"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "operationKey"
+      ],
+      "summary": "凭原始 operationKey 查询大屏商品发布回执",
+      "tool_name": "community_dashboard_market_publication_receipt",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dashboard-market.publish-draft",
+      "destructive": false,
+      "example_body": {
+        "bundleKey": "{bundleKey}",
+        "version": "{version}",
+        "marketToken": "{marketToken}",
+        "deviceTemplateIds": [
+          "{deviceTemplateID}"
+        ],
+        "dashboardIds": [
+          "{dashboardID}"
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/device/market/bundles/publish-draft",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "deviceTemplateIds",
+        "dashboardIds",
+        "bundleKey",
+        "version",
+        "marketToken"
+      ],
+      "required_query": [],
+      "summary": "将模板和大屏打包并向市场提交草稿",
+      "tool_name": "community_dashboard_market_publish_draft",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "name",
+        "email",
+        "phone_number",
+        "status",
+        "organization",
+        "activity_scope",
+        "country",
+        "province",
+        "city"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "分页查询用户，状态 N 正常、F 冻结",
+      "tool_name": "community_user_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.selector",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user/selector",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "name"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按名称查找用户候选项",
+      "tool_name": "community_user_selector",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.get",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按用户 ID 查询详情",
+      "tool_name": "community_user_get",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "user.create",
+      "destructive": false,
+      "example_body": {
+        "name": "机房值班员",
+        "email": "operator@example.invalid",
+        "phone_number": "{phoneNumber}",
+        "password": "{initialPassword}",
+        "userRoles": [
+          "{roleID}"
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/user",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "email",
+        "phone_number",
+        "password"
+      ],
+      "required_query": [],
+      "summary": "创建用户，密码由安全输入提供，userRoles 为角色 ID 数组",
+      "tool_name": "community_user_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "user.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{userID}",
+        "name": "机房值班员",
+        "userRoles": [
+          "{roleID}"
+        ]
+      },
+      "method": "PUT",
+      "path": "/api/v1/user",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id"
+      ],
+      "required_query": [],
+      "summary": "更新用户资料或状态，先核对账号及完整角色集合",
+      "tool_name": "community_user_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/user/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除指定用户",
+      "tool_name": "community_user_delete",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "tenant.id",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user/tenant/id",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取当前身份所属租户 ID",
+      "tool_name": "community_tenant_id",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "tenant.statistics",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user/tenant/statistics",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询租户活跃与增长统计",
+      "tool_name": "community_tenant_statistics",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "role.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/role",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "name"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按角色名称分页查询角色",
+      "tool_name": "community_role_list",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "role.create",
+      "destructive": false,
+      "example_body": {
+        "name": "机房巡检",
+        "description": "查看环境监测数据"
+      },
+      "method": "POST",
+      "path": "/api/v1/role",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "name"
+      ],
+      "required_query": [],
+      "summary": "创建角色",
+      "tool_name": "community_role_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "role.update",
+      "destructive": false,
+      "example_body": {
+        "id": "{roleID}",
+        "name": "机房巡检"
+      },
+      "method": "PUT",
+      "path": "/api/v1/role",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id",
+        "name"
+      ],
+      "required_query": [],
+      "summary": "修改角色名称或描述",
+      "tool_name": "community_role_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "role.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/role/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除指定角色",
+      "tool_name": "community_role_delete",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "permission.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/sys_function",
+      "path_parameters": [],
+      "query_parameters": [
+        "display"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取系统功能目录，display 可设为 authentication",
+      "tool_name": "community_permission_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.roles",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/casbin/user",
+      "path_parameters": [],
+      "query_parameters": [
+        "user_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "user_id"
+      ],
+      "summary": "按 user_id 查询用户已绑定的角色",
+      "tool_name": "community_user_roles",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "user.add-roles",
+      "destructive": false,
+      "example_body": {
+        "user_id": "{userID}",
+        "roles_ids": [
+          "{roleID}"
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/casbin/user",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "user_id",
+        "roles_ids"
+      ],
+      "required_query": [],
+      "summary": "为用户追加角色",
+      "tool_name": "community_user_add_roles",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "user.replace-roles",
+      "destructive": true,
+      "example_body": {
+        "user_id": "{userID}",
+        "roles_ids": [
+          "{roleID}"
+        ]
+      },
+      "method": "PUT",
+      "path": "/api/v1/casbin/user",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "user_id",
+        "roles_ids"
+      ],
+      "required_query": [],
+      "summary": "替换用户的全部角色，先用 user roles 核对原集合",
+      "tool_name": "community_user_replace_roles",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "user.clear-roles",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/casbin/user/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按用户 ID 移除该用户的全部角色",
+      "tool_name": "community_user_clear_roles",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "role.permissions",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/casbin/function",
+      "path_parameters": [],
+      "query_parameters": [
+        "role_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "role_id"
+      ],
+      "summary": "按 role_id 查询角色的功能权限",
+      "tool_name": "community_role_permissions",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "role.add-permissions",
+      "destructive": false,
+      "example_body": {
+        "role_id": "{roleID}",
+        "functions_ids": [
+          "{functionID}"
+        ]
+      },
+      "method": "POST",
+      "path": "/api/v1/casbin/function",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "role_id",
+        "functions_ids"
+      ],
+      "required_query": [],
+      "summary": "为角色追加功能权限",
+      "tool_name": "community_role_add_permissions",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "role.replace-permissions",
+      "destructive": true,
+      "example_body": {
+        "role_id": "{roleID}",
+        "functions_ids": [
+          "{functionID}"
+        ]
+      },
+      "method": "PUT",
+      "path": "/api/v1/casbin/function",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "role_id",
+        "functions_ids"
+      ],
+      "required_query": [],
+      "summary": "替换角色全部功能权限，先用 role permissions 核对原集合",
+      "tool_name": "community_role_replace_permissions",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "role.clear-permissions",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/casbin/function/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按角色 ID 移除该角色的全部功能权限",
+      "tool_name": "community_role_clear_permissions",
+      "write": true
+    }
+  ],
+  "schema_version": 1
+}
