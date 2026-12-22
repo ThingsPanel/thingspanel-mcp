@@ -4,7 +4,7 @@
 
 Requires Python 3.10 or newer.
 
-Install with `pipx install thingspanel-mcp==0.3.0`. It registers source-verified Encore tools; the 0.1.11 legacy route tools are not registered by default. See [migration tasks](ENCORE_MIGRATION_TASKS.md) for development and test status, and [中文说明](README_CN.md) for detailed usage.
+Install with `pipx install https://github.com/ThingsPanel/thingspanel-mcp/releases/download/v0.3.0/thingspanel_mcp-0.3.0-py3-none-any.whl`. It registers source-verified Encore tools; the 0.1.11 legacy route tools are not registered by default. See [migration tasks](ENCORE_MIGRATION_TASKS.md) for development and test status, and [中文说明](README_CN.md) for detailed usage.
 
 ```bash
 python3 -m pip install -e .

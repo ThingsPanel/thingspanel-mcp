@@ -4,7 +4,7 @@
 
 # ThingsPanel MCP：Encore 迁移开发版
 
-安装命令为 `pipx install thingspanel-mcp==0.3.0`。它从源码核对的 Encore API 注册 MCP 工具；旧版 0.1.11 的 378 个旧接口工具不再默认注册。迁移状态、未完成项和测试结果见 [任务清单](ENCORE_MIGRATION_TASKS.md)。
+安装命令为 `pipx install https://github.com/ThingsPanel/thingspanel-mcp/releases/download/v0.3.0/thingspanel_mcp-0.3.0-py3-none-any.whl`。它从源码核对的 Encore API 注册 MCP 工具；旧版 0.1.11 的 378 个旧接口工具不再默认注册。迁移状态、未完成项和测试结果见 [任务清单](ENCORE_MIGRATION_TASKS.md)。
 
 ## 社区托管接入
 
