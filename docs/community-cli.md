@@ -30,3 +30,5 @@ printf '%s' '{"query":{"page":1,"page_size":20}}' | tpctl --dry-run invoke commu
 ## 维护
 
 原有 155 个接口以本仓库 encore_manifest.json 为准。设备状态历史在社区版仅接收 from，加载时移除不受服务支持的 to。社区扩展清单从社区后端 cli/tpctl-go 的 tpctl capabilities --export-community 生成。更新前查看差异，在后端 CLI 目录运行 python3 check_mcp.py CLI可执行文件 MCP仓库目录。打包时将两份清单放入 Python 包。运行时不需要启动 CLI 子进程。
+
+community_plugin_install 可传 idempotency_key，使用 8 至 128 位英文字母、数字或 ._:-。仅通过 Idempotency-Key 请求头发送。结果未知时先查安装状态。

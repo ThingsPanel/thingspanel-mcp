@@ -111,8 +111,7 @@ def redact(value, secrets):
 def handler(op, base):
     write = op["write"] or op["destructive"]
 
-    async def invoke(path_params: dict[str, str] | None = None, query: dict[str, Any] | None = None,
-                     body: dict[str, Any] | None = None, confirmed: StrictBool = False) -> dict[str, Any]:
+    async def request(path_params, query, body, confirmed, idempotency_key=None):
         if not enabled():
             return {"ok": False, "error": "community_disabled"}
         if write and os.getenv("TPCTL_READ_ONLY", "") not in ("", "0", "false"):
@@ -124,6 +123,10 @@ def handler(op, base):
             if origin() != base:
                 raise ValueError
             auth = headers(base, op["cli_name"])
+            if idempotency_key is not None:
+                if not re.fullmatch(r"[A-Za-z0-9._:-]{8,128}", idempotency_key):
+                    raise ValueError
+                auth["Idempotency-Key"] = idempotency_key
         except (TypeError, KeyError, ValueError, RecursionError):
             return {"ok": False, "error": "invalid_input_or_configuration"}
         failure = {"ok": False, "error": "outcome_unknown" if write else "invalid_response"}
@@ -149,6 +152,17 @@ def handler(op, base):
             return {"ok": True, "data": redact(result.get("data"), secrets)}
         except (httpx.HTTPError, ValueError, TypeError, RecursionError):
             return failure
+
+    if op["cli_name"] == "plugin.install":
+        async def install(path_params: dict[str, str] | None = None, query: dict[str, Any] | None = None,
+                          body: dict[str, Any] | None = None, confirmed: StrictBool = False,
+                          idempotency_key: str | None = None) -> dict[str, Any]:
+            return await request(path_params, query, body, confirmed, idempotency_key)
+        return install
+
+    async def invoke(path_params: dict[str, str] | None = None, query: dict[str, Any] | None = None,
+                     body: dict[str, Any] | None = None, confirmed: StrictBool = False) -> dict[str, Any]:
+        return await request(path_params, query, body, confirmed)
     return invoke
 
 

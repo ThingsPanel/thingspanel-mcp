@@ -125,3 +125,13 @@ def test_all_exported_operations_match_transport(tools, monkeypatch):
         assert req.url.path == expected
         if op["body_required"]:
             assert json.loads(req.content) == args["body"]
+
+
+def test_install_key_is_optional_and_validated(tools):
+    call, requests = tools
+    args = dict(body={"plugin_id": "modbus"}, confirmed=True)
+    assert not call("plugin_install", idempotency_key="bad key", **args)["ok"]
+    assert not requests
+    assert call("plugin_install", idempotency_key="install-001", **args)["ok"]
+    assert requests[0].headers["Idempotency-Key"] == "install-001"
+    assert "idempotency_key" not in requests[0].read().decode()
