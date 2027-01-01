@@ -2,6 +2,10 @@
 import os
 
 
+def mac_gateway() -> bool:
+    return os.getenv("THINGSPANEL_ENCORE_GATEWAY") == "mac" and os.getenv("THINGSPANEL_MANAGED_HTTP") != "1"
+
+
 def gateway_path(path: str) -> str:
     mode = os.getenv("THINGSPANEL_ENCORE_GATEWAY")
     if mode not in {"1", "mac"} or os.getenv("THINGSPANEL_MANAGED_HTTP") == "1":

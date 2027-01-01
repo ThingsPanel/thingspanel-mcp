@@ -11,6 +11,7 @@ from mcp.types import ToolAnnotations
 
 from .api_client import ThingsPanelClient
 from .config import config
+from .gateway import mac_gateway
 from .encore_result import EncoreToolResult
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,11 @@ def load_api_manifest(path: Optional[Path] = None) -> Dict[str, Any]:
 
 def load_encore_manifest() -> Dict[str, Any]:
     data = load_api_manifest(Path(__file__).with_name("encore_manifest.json"))
+    # The v1.4.11 Mac archive does not host the notification service.
+    if mac_gateway():
+        for op in data["operations"]:
+            if op["path"].startswith(("/api/v2/notification", "/api/v2/platform/notification-tenants/")):
+                op["enabled"] = False
     if os.environ.get("THINGSPANEL_ENABLE_NORTHBOUND") == "1":
         for op in data["operations"]:
             if op["availability"] == "community_optional":

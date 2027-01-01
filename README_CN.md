@@ -1,5 +1,7 @@
 # ThingsPanel MCP · 社区版 v1.4.11
 
+Mac 原生包未部署通知服务，mac 模式会跳过 19 个通知工具。
+
 当前源码为 MCP 0.3.1.dev0。请按下方命令从源码安装，已发布的 0.3.0 wheel 不含本次网关适配。
 
 独立客户端连接 Linux Docker 网关时设置 `THINGSPANEL_ENCORE_GATEWAY=1`。连接 Apple Silicon Mac 原生包时设置 `THINGSPANEL_ENCORE_GATEWAY=mac`，入口为 `http://127.0.0.1:54817`。直连 Encore 服务时请取消该变量。详见[社区扩展与网关配置](docs/community-cli.md)。

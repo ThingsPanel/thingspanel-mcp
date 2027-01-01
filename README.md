@@ -1,5 +1,7 @@
 # ThingsPanel MCP for Community v1.4.11
 
+The native Mac package omits the notification service. Mac mode excludes its 19 tools.
+
 Install this 0.3.1.dev0 checkout with Python 3.10 or newer. The published 0.3.0 wheel predates the Mac gateway option.
 
 For standalone sessions, set `THINGSPANEL_ENCORE_GATEWAY=1` for Linux Docker or `THINGSPANEL_ENCORE_GATEWAY=mac` for the native Apple Silicon package at `http://127.0.0.1:54817`. Leave it unset for direct Encore connections. See [optional community tools](docs/community-cli.md) and [中文说明](README_CN.md).

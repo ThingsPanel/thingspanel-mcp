@@ -40,7 +40,9 @@ def test_community_catalog_is_opt_in_and_non_overlapping(monkeypatch):
 def test_mac_gateway_only_prefixes_automation(monkeypatch):
     monkeypatch.delenv("THINGSPANEL_MANAGED_HTTP", raising=False)
     monkeypatch.setenv("THINGSPANEL_ENCORE_GATEWAY", "mac")
-    for op in load_encore_manifest()["operations"]:
+    ops = load_encore_manifest()["operations"]
+    assert len([op for op in ops if "/notification" in op["path"] and not op["enabled"]]) == 19
+    for op in ops:
         path = op["path"]
         expected = "/automation-core" + path if path.startswith("/v1/") else path
         assert gateway_path(path) == expected
@@ -48,3 +50,4 @@ def test_mac_gateway_only_prefixes_automation(monkeypatch):
     assert gateway_path("/api/v1/user") == "/api/v1/user"
     monkeypatch.setenv("THINGSPANEL_MANAGED_HTTP", "1")
     assert gateway_path("/v1/rules") == "/v1/rules"
+    assert all(op["enabled"] for op in load_encore_manifest()["operations"] if "/notification" in op["path"])
