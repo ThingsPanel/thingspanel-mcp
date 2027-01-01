@@ -1,19 +1,18 @@
-[Optional community tools and tpctl integration](docs/community-cli.md) require explicit opt-in for standalone sessions. Managed HTTP keeps the existing tool set.
+# ThingsPanel MCP for Community v1.4.11
 
-# ThingsPanel MCP: Encore migration development build
+Install this 0.3.1.dev0 checkout with Python 3.10 or newer. The published 0.3.0 wheel predates the Mac gateway option.
 
-Requires Python 3.10 or newer.
-
-Install with `pipx install https://github.com/ThingsPanel/thingspanel-mcp/releases/download/v0.3.0/thingspanel_mcp-0.3.0-py3-none-any.whl`. It registers source-verified Encore tools; the 0.1.11 legacy route tools are not registered by default. See [migration tasks](ENCORE_MIGRATION_TASKS.md) for development and test status, and [中文说明](README_CN.md) for detailed usage.
+For standalone sessions, set `THINGSPANEL_ENCORE_GATEWAY=1` for Linux Docker or `THINGSPANEL_ENCORE_GATEWAY=mac` for the native Apple Silicon package at `http://127.0.0.1:54817`. Leave it unset for direct Encore connections. See [optional community tools](docs/community-cli.md) and [中文说明](README_CN.md).
 
 ```bash
 python3 -m pip install -e .
 export THINGSPANEL_ENCORE_BASE_URL=https://your-thingspanel-entry
+export THINGSPANEL_ENCORE_GATEWAY=1  # Linux Docker
 export THINGSPANEL_TOKEN='<user-token>'
 thingspanel-mcp --transport stdio
 ```
 
-Configure the Encore base URL explicitly. HTTPS is required except on loopback. Supply credentials securely and keep stdout reserved for the MCP protocol. The default tool list includes the 63 native metadata operations verified against Community v1.4.8. Focused device, telemetry, control and asset tools are enabled by default. Setting `THINGSPANEL_ENABLE_NATIVE_METADATA=0` disables focused native helpers; the formal generic native API tools remain available.
+Configure the Encore base URL explicitly. HTTPS is required except on loopback. Supply credentials securely and keep stdout reserved for the MCP protocol. The default tool list includes the 63 native metadata operations verified against Community v1.4.11. Focused device, telemetry, control and asset tools are enabled by default. Setting `THINGSPANEL_ENABLE_NATIVE_METADATA=0` disables focused native helpers; the formal generic native API tools remain available.
 
 Northbound tools are also disabled by default. Enable `THINGSPANEL_ENABLE_NORTHBOUND=1` only after the Northbound service has actually been built and deployed.
 

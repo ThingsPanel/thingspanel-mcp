@@ -1,4 +1,4 @@
-"""Native device commands and receipts for metadata candidate d4e0540b.
+"""Native device commands and receipts for Community v1.4.11.
 
 No command is sent without an explicit confirmation and idempotency key.
 The server validates identity, tenant, pinned model and command parameters.
@@ -32,7 +32,7 @@ def register_encore_control_tools(server: FastMCP, client: Optional[ThingsPanelC
                                          confirmed: bool = False, timeout_seconds: int = 30,
                                          delivery_mode: str = "immediate", expires_at: Optional[str] = None,
                                          label: Optional[str] = None, profile: str = "default") -> EncoreToolResult:
-        """Submit a native command for a pinned model snapshot (candidate d4e0540b required).
+        """Submit a native command for a pinned model snapshot (Community v1.4.11 or compatible).
 
         Explicit confirmation is required; returned state is service evidence,
         not proof the physical device completed the command. On unknown outcome,

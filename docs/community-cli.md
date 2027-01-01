@@ -1,6 +1,12 @@
 # 社区工具与 tpctl
 
-0.3.0 为独立 MCP 增加可选的 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
+独立 MCP 可选启用 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
+
+## 社区版 v1.4.11
+
+本次核对使用社区后端 `a41a235e` 和安装仓 `2ca8ab0`。135 条默认 Encore 操作和 20 条可选北向操作按源码声明核对，其中 5 条通知操作匹配通配路由。82 条扩展操作按 `community-api/community/routes.go` 的方法和路径核对。路由匹配不能证明服务已部署、账号已获授权或业务执行成功。
+
+两种网关都为 `/v1/` 添加 `/automation-core`。Linux Docker 还为设备编号校验、设备统计、文件资产、元数据下载和操作、脚本测试及读数导出添加该前缀。Mac 原生包直接使用 `/api/v2/`，本机入口为 `http://127.0.0.1:54817`。托管 HTTP 忽略此开关，需要单独部署 MCP 服务。
 
 ## 独立客户端
 
@@ -10,7 +16,7 @@
 | --- | --- |
 | THINGSPANEL_TOKEN | 目标服务器的用户令牌，使用 default 身份 |
 | THINGSPANEL_ENCORE_BASE_URL | 原有 Encore 入口 |
-| THINGSPANEL_ENCORE_GATEWAY | 社区统一网关设为 1，为自动化和指定原生资源添加 /automation-core。服务直连保持未设置 |
+| THINGSPANEL_ENCORE_GATEWAY | Linux Docker 设为 1，Mac 原生包设为 mac，直连服务时不设置 |
 | THINGSPANEL_ENABLE_COMMUNITY | 设为 1 后注册社区工具 |
 | THINGSPANEL_COMMUNITY_BASE_URL | 显式指定目标源，例如 https://iot.example.com。仅回环允许 HTTP，禁止路径、查询串及 URL 内嵌凭据 |
 | TPCTL_READ_ONLY | 设为 1 后禁止新增的社区工具写入。原有工具权限仍由其自身契约和服务端控制 |

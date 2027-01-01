@@ -73,7 +73,7 @@ class ThingsPanelServer:
 
     async def _encore_prompt(self) -> str:
         """介绍已核对的 Encore 工具和版本依赖。"""
-        return "使用 tools/list 查看当前可用的 Encore 工具。设备原生功能需要社区 v1.4.8 或兼容服务；写入前确认用户意图，失败或结果未知时不要猜测成功。"
+        return "使用 tools/list 查看当前可用的 Encore 工具。设备原生功能需要社区 v1.4.11 或兼容服务；写入前确认用户意图，失败或结果未知时不要猜测成功。"
         
     async def _welcome_prompt(self) -> List[Dict[str, Any]]:
         """欢迎提示"""

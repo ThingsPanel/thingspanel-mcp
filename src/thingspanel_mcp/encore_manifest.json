@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "固定源码版本的 Encore 用户 API；设备元数据候选默认禁用，实际部署须另行确认。",
+  "description": "ThingsPanel Community v1.4.11 用户接口，北向服务需显式启用。",
   "operations": [
     {
       "tool_name": "encore_thingmodel_list",
@@ -21,7 +21,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -41,7 +41,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -64,7 +64,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出物模型发布版本",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -85,7 +85,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取已发布快照",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -105,7 +105,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取物模型资源",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -123,7 +123,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -141,7 +141,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "更新物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -159,7 +159,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "发布物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -177,7 +177,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "更新资源物模型",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/thingmodel/service.go",
+      "source_ref": "v1.4.11:encore-api/thingmodel/service.go",
       "availability": "community_main"
     },
     {
@@ -204,7 +204,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -224,7 +224,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -242,7 +242,7 @@
       "idempotency_location": "body",
       "requires_if_match": false,
       "summary": "创建规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main",
       "idempotency_field": "request_id"
     },
@@ -263,7 +263,7 @@
       "idempotency_location": "body",
       "requires_if_match": false,
       "summary": "更新规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main",
       "idempotency_field": "request_id"
     },
@@ -284,7 +284,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "变更规则启用状态",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -304,7 +304,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "删除规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/reference_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/reference_service.go",
       "availability": "community_main"
     },
     {
@@ -322,7 +322,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -342,7 +342,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "预览规则变化",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/change_preview.go",
+      "source_ref": "v1.4.11:encore-api/automation/change_preview.go",
       "availability": "community_main"
     },
     {
@@ -362,7 +362,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "模拟规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -382,7 +382,7 @@
       "idempotency_location": "body",
       "requires_if_match": false,
       "summary": "立即执行规则，可能控制设备",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main",
       "idempotency_field": "request_id"
     },
@@ -407,7 +407,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "解释规则运行",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -433,7 +433,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出规则运行记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -453,7 +453,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取运行记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -473,7 +473,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出规则绑定",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/binding_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/binding_service.go",
       "availability": "community_main"
     },
     {
@@ -493,7 +493,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "添加规则绑定",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/binding_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/binding_service.go",
       "availability": "community_main"
     },
     {
@@ -513,7 +513,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "移除规则绑定",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/binding_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/binding_service.go",
       "availability": "community_main"
     },
     {
@@ -536,7 +536,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出告警",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -556,7 +556,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取告警",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -576,7 +576,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "确认告警",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -596,7 +596,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询告警状态变化",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -614,7 +614,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出自动化蓝图",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/blueprint_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/blueprint_service.go",
       "availability": "community_main"
     },
     {
@@ -632,7 +632,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "预览自动化蓝图",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/blueprint_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/blueprint_service.go",
       "availability": "community_main"
     },
     {
@@ -652,7 +652,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "检查规则版本",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/reference_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/reference_service.go",
       "availability": "community_main"
     },
     {
@@ -678,7 +678,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出通知",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -698,7 +698,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取通知",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -726,7 +726,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出投递记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -746,7 +746,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取投递记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -764,7 +764,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出通知插件",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -784,7 +784,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取通知插件",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -807,7 +807,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出通知实例",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -827,7 +827,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取通知实例",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -848,7 +848,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出通知组",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -868,7 +868,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取通知组",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -886,7 +886,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "提交通知",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -906,7 +906,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "发送测试通知",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -924,7 +924,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建通知组",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -944,7 +944,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "更新通知组",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -962,7 +962,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "注册插件",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -982,7 +982,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "更新插件",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -1002,7 +1002,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建指定租户实例",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -1023,7 +1023,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "更新指定租户实例",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -1043,7 +1043,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验指定租户实例",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:specs/openapi/notification-v2.yaml",
+      "source_ref": "v1.4.11:encore-api/l3-core/notification/api_v2.go",
       "availability": "community_main"
     },
     {
@@ -1088,7 +1088,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_read.go",
       "availability": "community_main"
     },
     {
@@ -1108,7 +1108,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_read.go",
       "availability": "community_main"
     },
     {
@@ -1151,7 +1151,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备统计",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_statistics.go",
       "availability": "community_main"
     },
     {
@@ -1181,7 +1181,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备数据",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_runtime_read.go",
       "availability": "community_main"
     },
     {
@@ -1201,7 +1201,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取运行状态",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_runtime_read.go",
       "availability": "community_main"
     },
     {
@@ -1230,7 +1230,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出命令记录",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_command_execution.go",
       "availability": "community_main"
     },
     {
@@ -1251,7 +1251,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取命令执行结果",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_command_execution.go",
       "availability": "community_main"
     },
     {
@@ -1274,7 +1274,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_groups_read.go",
       "availability": "community_main"
     },
     {
@@ -1294,7 +1294,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备绑定模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_template_binding_read.go",
       "availability": "community_main"
     },
     {
@@ -1319,7 +1319,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1339,7 +1339,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1360,7 +1360,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取分组树",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1385,7 +1385,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取分组成员",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_group_members_read.go",
       "availability": "community_main"
     },
     {
@@ -1414,7 +1414,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出接入模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_read.go",
       "availability": "community_main"
     },
     {
@@ -1434,7 +1434,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取接入模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_read.go",
       "availability": "community_main"
     },
     {
@@ -1457,7 +1457,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取模板引用",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_references.go",
       "availability": "community_main"
     },
     {
@@ -1477,7 +1477,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询元数据操作",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_operation.go",
       "availability": "community_main"
     },
     {
@@ -1495,7 +1495,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_write_raw.go",
       "availability": "community_main"
     },
     {
@@ -1515,7 +1515,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_write_raw.go",
       "availability": "community_main"
     },
     {
@@ -1535,7 +1535,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_delete.go",
       "availability": "community_main"
     },
     {
@@ -1555,7 +1555,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "发送设备命令",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_command_execution.go",
       "availability": "community_main"
     },
     {
@@ -1573,7 +1573,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1593,7 +1593,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1613,7 +1613,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除设备分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_delete.go",
       "availability": "community_main"
     },
     {
@@ -1633,7 +1633,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "移动分组",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_read_raw.go",
       "availability": "community_main"
     },
     {
@@ -1653,7 +1653,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "添加分组成员",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_members_raw.go",
       "availability": "community_main"
     },
     {
@@ -1673,7 +1673,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "移除分组成员",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/group_members_raw.go",
       "availability": "community_main"
     },
     {
@@ -1691,7 +1691,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建接入模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_write_raw.go",
       "availability": "community_main"
     },
     {
@@ -1711,7 +1711,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新接入模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_write_raw.go",
       "availability": "community_main"
     },
     {
@@ -1731,7 +1731,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "删除接入模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_delete.go",
       "availability": "community_main"
     },
     {
@@ -1752,7 +1752,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出连接器目录",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/l3-core/connectorcatalog/provider_catalog_api.go",
       "availability": "community_main"
     },
     {
@@ -1772,7 +1772,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取文件资产",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/fileassets/api.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -1796,7 +1796,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备凭据",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_credential_read.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -1815,7 +1815,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验设备编号",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_number_check.go",
       "availability": "community_main"
     },
     {
@@ -1835,7 +1835,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更改设备模板绑定",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_template_binding_write.go",
       "availability": "community_main"
     },
     {
@@ -1859,7 +1859,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备诊断",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_diagnostics.go",
       "availability": "community_main"
     },
     {
@@ -1877,7 +1877,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "测试设备处理脚本",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_processing_script.go",
       "availability": "community_main"
     },
     {
@@ -1897,7 +1897,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备连接信息",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_connection_info.go",
       "availability": "community_main"
     },
     {
@@ -1917,7 +1917,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取模拟器配置",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -1937,7 +1937,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新模拟器配置",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -1957,7 +1957,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "开启模拟会话",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -1978,7 +1978,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "结束模拟会话",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -1998,7 +1998,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "执行设备模拟",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -2019,7 +2019,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备模拟结果",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -2039,7 +2039,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备模拟配置",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_simulator.go",
       "availability": "community_main"
     },
     {
@@ -2059,7 +2059,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备网关关系",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_gateway_membership_read.go",
       "availability": "community_main"
     },
     {
@@ -2079,7 +2079,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "校验设备模板配置",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_validation.go",
       "availability": "community_main"
     },
     {
@@ -2099,7 +2099,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "开始调试会话",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_debug_session.go",
       "availability": "community_main"
     },
     {
@@ -2120,7 +2120,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "结束调试会话",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_debug_session.go",
       "availability": "community_main"
     },
     {
@@ -2146,7 +2146,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备调试日志",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_debug_session.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -2167,7 +2167,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建设备凭据",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_credential_write.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -2188,7 +2188,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "复制设备模板",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_template_copy.go",
       "availability": "community_main"
     },
     {
@@ -2208,7 +2208,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更新设备管理状态",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_administrative_state_write.go",
       "availability": "community_main"
     },
     {
@@ -2228,7 +2228,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "修改设备编号",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_renumber.go",
       "availability": "community_main"
     },
     {
@@ -2249,7 +2249,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "轮换设备凭据",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_credential_lifecycle.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -2271,7 +2271,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "撤销设备凭据",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_credential_lifecycle.go",
       "availability": "community_main"
     },
     {
@@ -2286,7 +2286,6 @@
         "page",
         "pageSize",
         "from",
-        "to",
         "connectivity"
       ],
       "body_required": false,
@@ -2296,8 +2295,8 @@
       "requires_idempotency": false,
       "idempotency_location": null,
       "requires_if_match": false,
-      "summary": "读取设备状态历史",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "summary": "读取设备状态历史（from 仅支持 RFC3339 整秒，不支持 to）",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_status_history.go",
       "availability": "community_main"
     },
     {
@@ -2318,7 +2317,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "取消设备命令",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_command_cancellation.go",
       "availability": "community_main"
     },
     {
@@ -2338,7 +2337,7 @@
       "idempotency_location": "header",
       "requires_if_match": false,
       "summary": "创建数据导出任务",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_reading_export.go",
       "availability": "community_main"
     },
     {
@@ -2358,7 +2357,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询数据导出任务",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_reading_export.go",
       "availability": "community_main"
     },
     {
@@ -2378,7 +2377,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备管理状态",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_device_administrative_state_read.go",
       "availability": "community_main"
     },
     {
@@ -2398,7 +2397,7 @@
       "idempotency_location": "header",
       "requires_if_match": true,
       "summary": "更改网关关系",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_gateway_membership_write.go",
       "availability": "community_main"
     },
     {
@@ -2422,7 +2421,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取子设备",
-      "source_ref": "v1.4.8:encore-api/devicemetadata",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_subdevices_read.go",
       "availability": "community_main"
     },
     {
@@ -2442,7 +2441,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取设备生效自动化",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/binding_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/binding_service.go",
       "availability": "community_main"
     },
     {
@@ -2462,7 +2461,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取模板规则绑定",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/binding_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/binding_service.go",
       "availability": "community_main"
     },
     {
@@ -2480,7 +2479,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "检查或修复规则绑定",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/reference_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/reference_service.go",
       "availability": "community_main"
     },
     {
@@ -2498,7 +2497,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取租户告警统计",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2519,7 +2518,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取租户自动化事件",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main",
       "sensitive_response": true
     },
@@ -2541,7 +2540,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出计划任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2561,7 +2560,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取计划任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2579,7 +2578,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "创建计划任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2599,7 +2598,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "修改计划任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2619,7 +2618,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "修改计划启用状态",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2639,7 +2638,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "删除计划任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2661,7 +2660,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取计划执行记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2679,7 +2678,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "预览计划时间",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go",
+      "source_ref": "v1.4.11:encore-api/automation/service.go",
       "availability": "community_main"
     },
     {
@@ -2699,7 +2698,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "创建蓝图规则",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/blueprint_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/blueprint_service.go",
       "availability": "community_main"
     },
     {
@@ -2719,7 +2718,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取规则蓝图",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/blueprint_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/blueprint_service.go",
       "availability": "community_main"
     },
     {
@@ -2739,7 +2738,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "升级规则蓝图",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/blueprint_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/blueprint_service.go",
       "availability": "community_main"
     },
     {
@@ -2757,7 +2756,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "导出自动化包",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/bundle_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/bundle_service.go",
       "availability": "community_main"
     },
     {
@@ -2775,7 +2774,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "预览自动化包",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/bundle_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/bundle_service.go",
       "availability": "community_main"
     },
     {
@@ -2793,7 +2792,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "导入自动化包",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/bundle_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/bundle_service.go",
       "availability": "community_main",
       "idempotency_semantics": "服务端根据 bundleKey/version/contentHash 判定；失败续跑需 resume；不使用请求幂等头。"
     },
@@ -2812,7 +2811,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出导入记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/bundle_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/bundle_service.go",
       "availability": "community_main"
     },
     {
@@ -2832,7 +2831,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取导入记录",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/bundle_service.go",
+      "source_ref": "v1.4.11:encore-api/automation/bundle_service.go",
       "availability": "community_main"
     },
     {
@@ -2850,7 +2849,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取数据转发概况",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/overview.go",
+      "source_ref": "v1.4.11:encore-api/northbound/overview.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -2869,7 +2868,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出北向连接器",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/catalog.go",
+      "source_ref": "v1.4.11:encore-api/northbound/catalog.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -2888,7 +2887,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出转发连接",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -2909,7 +2908,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取转发连接",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -2928,7 +2927,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "创建转发连接",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "sensitive_request": true,
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
@@ -2950,7 +2949,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "更新转发连接",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "sensitive_request": true,
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
@@ -2972,7 +2971,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "删除转发连接",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -2993,7 +2992,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "测试连接并更新状态",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/connections.go",
+      "source_ref": "v1.4.11:encore-api/northbound/connections.go",
       "availability": "community_optional",
       "sensitive_request": true,
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
@@ -3013,7 +3012,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "列出数据转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3034,7 +3033,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "读取数据转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3053,7 +3052,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "创建数据转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3074,7 +3073,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "修改数据转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3095,7 +3094,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "预览转发转换",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3116,7 +3115,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "启用转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3137,7 +3136,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "暂停转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3158,7 +3157,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "停用转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3179,7 +3178,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "删除转发任务",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3200,7 +3199,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "发送测试记录到目标",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/pipelines.go",
+      "source_ref": "v1.4.11:encore-api/northbound/pipelines.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3225,7 +3224,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "查询转发投递",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/deliveries.go",
+      "source_ref": "v1.4.11:encore-api/northbound/deliveries.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     },
@@ -3246,7 +3245,7 @@
       "idempotency_location": null,
       "requires_if_match": false,
       "summary": "重放转发投递",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/deliveries.go",
+      "source_ref": "v1.4.11:encore-api/northbound/deliveries.go",
       "availability": "community_optional",
       "availability_note": "Community main 注册了源码，但正式 Encore 镜像构建列表没有 northbound 服务，部署验证前默认禁用。"
     }
@@ -3255,16 +3254,16 @@
     {
       "method": "POST",
       "path": "/api/v2/file-assets",
-      "availability": "metadata_candidate",
-      "reason": "由候选开关启用的专用工具 encore_upload_template_image 处理 multipart，不注册为普通 JSON 工具。",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/fileassets/api.go"
+      "availability": "dedicated_tool",
+      "reason": "由专用工具 encore_upload_template_image 处理 multipart，不注册为普通 JSON 工具。",
+      "source_ref": "v1.4.11:encore-api/fileassets/api.go"
     },
     {
       "method": "GET",
       "path": "/api/v2/metadata-downloads/:downloadID",
-      "availability": "metadata_candidate",
-      "reason": "由候选开关启用的专用工具 encore_download_metadata_artifact 处理二进制与 SHA-256 校验，不注册为普通 JSON 工具。",
-      "source_ref": "d4e0540b7f42c3ce8b9df5e4fa2530ac1f12c2ef:encore-api/devicemetadata/native_reading_export.go"
+      "availability": "dedicated_tool",
+      "reason": "由专用工具 encore_download_metadata_artifact 处理二进制与 SHA-256 校验，不注册为普通 JSON 工具。",
+      "source_ref": "v1.4.11:encore-api/devicemetadata/native_reading_export.go"
     },
     {
       "method": "GET",
@@ -3278,154 +3277,155 @@
       "path": "/v1/backlog",
       "availability": "security_review",
       "reason": "handler 未从身份取租户且读取全局队列统计，避免跨租户泄露。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "GET",
       "path": "/v1/subscriptions",
       "availability": "service_internal",
       "reason": "public 注解但 requireInternal 服务令牌，返回跨租户订阅，仅供 relay。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/subscriptions.go"
+      "source_ref": "v1.4.11:encore-api/northbound/subscriptions.go"
     },
     {
       "method": "POST",
       "path": "/v1/inbox/events",
       "availability": "service_internal",
       "reason": "public 注解但 requireInternal 服务令牌，仅供 relay 事件接入。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/northbound/inbox.go"
+      "source_ref": "v1.4.11:encore-api/northbound/inbox.go"
     },
     {
       "method": "POST",
       "path": "/v1/ingress/events",
       "availability": "ingress_internal",
       "reason": "事件摄入路径，不暴露通用工具。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "POST",
       "path": "/v1/ingress/uplink",
       "availability": "ingress_internal",
       "reason": "上行摄入路径，不暴露通用工具。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "POST",
       "path": "/v1/alarm-policies/:id/events",
       "availability": "ingress_internal",
       "reason": "告警事件摄入路径，调用方白名单契约需确认，不作为通用用户工具。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "POST",
       "path": "/v1/migrations",
       "availability": "operator_review",
       "reason": "历史升级运营操作，具体管理员授权及回退验收未核实。",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/migration_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/migration_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/migrations/:id/apply",
       "availability": "operator_review",
       "reason": "升级应用需审查授权与恢复",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/migration_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/migration_service.go"
     },
     {
       "method": "GET",
       "path": "/v1/migrations/:id",
       "availability": "operator_review",
       "reason": "升级状态属于迁移作业，需确认操作身份",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/migration_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/migration_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/migrations/:id/verify",
       "availability": "operator_review",
       "reason": "升级对账需审查执行边界",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/migration_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/migration_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/migrations/:id/rollback",
       "availability": "operator_review",
       "reason": "升级回滚危险操作需审查授权与恢复",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/migration_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/migration_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/executors",
       "availability": "service_internal",
       "reason": "执行器注册供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "GET",
       "path": "/v1/executors",
       "availability": "service_internal",
       "reason": "执行器目录供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/executors/:id/heartbeat",
       "availability": "service_internal",
       "reason": "执行器心跳供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "GET",
       "path": "/v1/executors/:id/messages",
       "availability": "service_internal",
       "reason": "执行器消息供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/executors/:id/intents",
       "availability": "service_internal",
       "reason": "执行器意图供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "POST",
       "path": "/v1/executors/:id/verdicts",
       "availability": "service_internal",
       "reason": "执行器结果供服务集成使用",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/executor_service.go"
+      "source_ref": "v1.4.11:encore-api/automation/executor_service.go"
     },
     {
       "method": "GET",
       "path": "/v1/legacy-refs/:legacyId",
       "availability": "legacy_retired",
       "reason": "旧标识兼容入口，新版不默认暴露",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "POST",
       "path": "/v1/legacy/scene-plan",
       "availability": "legacy_retired",
       "reason": "旧场景兼容入口，新版不默认暴露",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "GET",
       "path": "/v1/health",
       "availability": "operator_review",
       "reason": "公开健康探针可能包含数据库错误，非用户业务工具",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/service.go"
+      "source_ref": "v1.4.11:encore-api/automation/service.go"
     },
     {
       "method": "POST",
       "path": "/internal/automation/tick",
       "availability": "service_internal",
       "reason": "定时器服务身份接口，不暴露给 MCP",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/owner_tick.go"
+      "source_ref": "v1.4.11:encore-api/automation/owner_tick.go"
     },
     {
       "method": "POST",
       "path": "/internal/automation/uplink",
       "availability": "service_internal",
       "reason": "上行服务身份接口，不暴露给 MCP",
-      "source_ref": "7f694779c979702740b15125164ebec2545604a4:encore-api/automation/owner_uplink.go"
+      "source_ref": "v1.4.11:encore-api/automation/owner_uplink.go"
     }
-  ]
+  ],
+  "source_commit": "a41a235e060e7d495f58ab484f836addc94a8fe0"
 }
