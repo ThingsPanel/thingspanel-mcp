@@ -67,8 +67,20 @@ def prepare(op, path_params, query, body):
     for key, default in (("page", 1), ("page_size", 20)):
         if key in op["query_parameters"]:
             query.setdefault(key, default)
-    if any(type(v) not in (str, int, bool) for v in query.values()):
-        raise ValueError
+    repeatable = {"records.batch-stats": {"device_ids", "keys"},
+                  "records.telemetry-keys": {"keys"}}.get(op["cli_name"], set())
+    for key, value in query.items():
+        if key in repeatable and isinstance(value, list) and value and all(
+            isinstance(item, str) and item for item in value
+        ):
+            continue
+        if type(value) not in (str, int, bool):
+            raise ValueError
+    if op["cli_name"] == "records.batch-stats":
+        def count(value):
+            return len(value) if isinstance(value, list) else 1
+        if count(query.get("device_ids")) != count(query.get("keys")):
+            raise ValueError
     if any(not str(query.get(k, "")).strip() for k in op["required_query"]):
         raise ValueError
     if op["body_required"] != (body is not None):
@@ -96,7 +108,7 @@ def redact(value, secrets):
         result = {}
         for key, item in value.items():
             normal = re.sub("[^a-z]", "", key.lower())
-            if re.search("password|secret|token$|apikey$|privatekey$|authorization|cookie|credentials?|voucher", normal):
+            if normal != "authorizationid" and re.search("password|secret|token$|apikey$|privatekey$|authorization|cookie|credentials?|voucher", normal):
                 result[key] = "[REDACTED]"
             else:
                 result[key] = redact(item, secrets)
@@ -143,6 +155,17 @@ def handler(op, base):
                             return failure
                         raw.extend(chunk)
             result = json.loads(raw)
+            if op["cli_name"].startswith("plan.") and isinstance(result, dict):
+                fields, status = {
+                    "plan.preview": (("plan_id", "plan_hash"), None),
+                    "plan.authorize": (("authorization_id",), "authorized"),
+                    "plan.submit": (("message_id",), "accepted"),
+                }[op["cli_name"]]
+                if (status and result.get("status") != status) or not all(
+                    isinstance(result.get(k), str) and result[k] for k in fields
+                ):
+                    return failure
+                result = {"code": 200, "data": result}
             if not isinstance(result, dict) or result.get("code") != 200:
                 return {"ok": False, "error": "community_error"} if isinstance(result, dict) and "code" in result else failure
             secrets = [auth["x-token"], auth["Authorization"][7:], auth.get("X-Market-Token"),

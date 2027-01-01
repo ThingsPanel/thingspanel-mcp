@@ -26,6 +26,11 @@ def tools(monkeypatch):
 
     def upstream(req):
         requests.append(req)
+        if "/command/datas/plans/" in req.url.path:
+            payload = {"preview": {"plan_id": "p", "plan_hash": "hash"},
+                       "authorize": {"authorization_id": "a", "status": "authorized"},
+                       "submit": {"message_id": "m", "status": "accepted"}}
+            return httpx.Response(200, json=payload[req.url.path.split("/")[-1]])
         if req.url.path.endswith("/redirect"):
             return httpx.Response(307, headers={"Location": "https://external.invalid"})
         return httpx.Response(200, json={"code": 200, "data": [
@@ -135,3 +140,17 @@ def test_install_key_is_optional_and_validated(tools):
     assert call("plugin_install", idempotency_key="install-001", **args)["ok"]
     assert requests[0].headers["Idempotency-Key"] == "install-001"
     assert "idempotency_key" not in requests[0].read().decode()
+
+
+def test_multi_device_statistics_and_plan_authorization(tools):
+    call, requests = tools
+    assert call("records_batch_stats", query={"device_ids": ["a", "b"], "keys": ["t", "relay"],
+                                             "time_type": "day", "aggregate_method": "avg"})["ok"]
+    assert requests[-1].url.params.get_list("device_ids") == ["a", "b"]
+    assert not call("records_batch_stats", query={"device_ids": ["a"], "keys": ["t", "relay"],
+                                                 "time_type": "day", "aggregate_method": "avg"})["ok"]
+    assert not call("service_list", query={"page": [1, 2]})["ok"]
+    assert len(requests) == 1
+    result = call("plan_authorize", path_params={"plan_id": "p"},
+                  body={"plan_hash": "hash"}, confirmed=True)
+    assert result["data"]["authorization_id"] == "a"

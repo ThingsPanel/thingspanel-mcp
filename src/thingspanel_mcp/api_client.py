@@ -141,6 +141,8 @@ class ThingsPanelClient:
         url = f"{base_url.rstrip('/')}/{endpoint.lstrip('/')}"
 
         headers = {"Accept": "application/json"}
+        if service == "encore" and endpoint.startswith("/api/v2/notification-"):
+            headers["X-Notification-Binding-Version"] = "2"
         if service == "thingspanel":
             if token:
                 headers["x-token"] = token
