@@ -30,7 +30,7 @@ def test_community_catalog_is_opt_in_and_non_overlapping(monkeypatch):
     tools = ThingsPanelServer().server._tool_manager._tools
     manifest = Path(__file__).parents[1] / "src/thingspanel_mcp/community_manifest.json"
     ops = json.loads(manifest.read_text())["operations"]
-    assert len(ops) == len(set(tools) - default) == 82
+    assert len(ops) == len(set(tools) - default) == 144
     assert set(tools) - default == {o["tool_name"] for o in ops}
     for op in ops:
         assert op["method"] == "GET" or op["write"] or op["cli_name"] == "dashboard-market.analyze"
@@ -41,7 +41,7 @@ def test_mac_gateway_only_prefixes_automation(monkeypatch):
     monkeypatch.delenv("THINGSPANEL_MANAGED_HTTP", raising=False)
     monkeypatch.setenv("THINGSPANEL_ENCORE_GATEWAY", "mac")
     ops = load_encore_manifest()["operations"]
-    assert len([op for op in ops if "/notification" in op["path"] and not op["enabled"]]) == 19
+    assert len([op for op in ops if "/notification" in op["path"] and not op["enabled"]]) == 58
     for op in ops:
         path = op["path"]
         expected = "/automation-core" + path if path.startswith("/v1/") else path

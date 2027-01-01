@@ -1549,6 +1549,1189 @@
       "summary": "按角色 ID 移除该角色的全部功能权限",
       "tool_name": "community_role_clear_permissions",
       "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "account.self",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/user/detail",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取本人资料和所属租户",
+      "tool_name": "community_account_self",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "system.version",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/sys_version",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看系统版本",
+      "tool_name": "community_system_version",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "system.time",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/systime",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看服务器时间",
+      "tool_name": "community_system_time",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "system.health",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/system/health/status",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看系统健康状态",
+      "tool_name": "community_system_health",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "system.metrics",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/system/metrics/current",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取系统资源指标",
+      "tool_name": "community_system_metrics",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "system.history",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/system/metrics/history",
+      "path_parameters": [],
+      "query_parameters": [
+        "hours"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取最近数小时系统指标",
+      "tool_name": "community_system_history",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "audit.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/operation_logs",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "ip",
+        "start_time",
+        "end_time",
+        "username",
+        "method"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按操作者与时间筛选操作日志",
+      "tool_name": "community_audit_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "retention.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/datapolicy",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询数据保留策略",
+      "tool_name": "community_retention_list",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "retention.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{policyID}",
+        "retention_days": 365,
+        "enabled": "2",
+        "remark": "保留期限调整"
+      },
+      "method": "PUT",
+      "path": "/api/v1/datapolicy",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id",
+        "retention_days",
+        "enabled",
+        "remark"
+      ],
+      "required_query": [],
+      "summary": "修改保留天数，缩短期限可能清理历史数据",
+      "tool_name": "community_retention_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.events",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/events",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_id",
+        "identify"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看设备事件",
+      "tool_name": "community_records_events",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.attributes",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/attribute/datas/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取设备属性",
+      "tool_name": "community_records_attributes",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.attribute-key",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/attribute/datas/key",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_id",
+        "key"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按键筛选设备属性",
+      "tool_name": "community_records_attribute_key",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.attribute-log",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/attribute/datas/set/logs",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_id",
+        "status",
+        "operation_type"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询属性设置记录",
+      "tool_name": "community_records_attribute_log",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.command-log",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/command/datas/set/logs",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_id",
+        "identify",
+        "identify_name",
+        "status",
+        "operation_type"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询指令下发和应答记录",
+      "tool_name": "community_records_command_log",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.command-status",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/command/datas/status/:message_id",
+      "path_parameters": [
+        "message_id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按运行时消息 ID 核对命令结果",
+      "tool_name": "community_records_command_status",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.telemetry-log",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/telemetry/datas/set/logs",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_id",
+        "status",
+        "operation_type"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询遥测设置记录",
+      "tool_name": "community_records_telemetry_log",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.telemetry-keys",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/telemetry/datas/current/keys",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_id",
+        "keys"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_id",
+        "keys"
+      ],
+      "summary": "查询当前遥测键",
+      "tool_name": "community_records_telemetry_keys",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.history",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/telemetry/datas/history/page",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_id",
+        "key",
+        "start_time",
+        "end_time"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_id",
+        "key",
+        "start_time",
+        "end_time"
+      ],
+      "summary": "按毫秒时间段分页查询历史遥测",
+      "tool_name": "community_records_history",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.stats",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/telemetry/datas/statistic",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_id",
+        "key",
+        "start_time",
+        "end_time",
+        "time_range",
+        "aggregate_window",
+        "aggregate_function"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_id",
+        "key",
+        "time_range",
+        "aggregate_window"
+      ],
+      "summary": "按时间窗口聚合遥测",
+      "tool_name": "community_records_stats",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "records.batch-stats",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/telemetry/datas/statistic/batch",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_ids",
+        "keys",
+        "time_type",
+        "limit",
+        "aggregate_method"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_ids",
+        "keys",
+        "time_type",
+        "aggregate_method"
+      ],
+      "summary": "按位置配对 device_ids 和 keys，多指标重复设备 ID，再查询聚合",
+      "tool_name": "community_records_batch_stats",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "automation.runtime",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/automation/runtime",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询自动化运行模式",
+      "tool_name": "community_automation_runtime",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "northbound.status",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/northbound-source/status",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取北向数据源状态",
+      "tool_name": "community_northbound_status",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "protocol.form",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/protocol_plugin/config_form",
+      "path_parameters": [],
+      "query_parameters": [
+        "protocol_type"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询协议配置表单",
+      "tool_name": "community_protocol_form",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "script.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/data_script",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "device_config_id",
+        "script_type"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_config_id"
+      ],
+      "summary": "按设备配置筛选数据处理脚本",
+      "tool_name": "community_script_list",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "script.create",
+      "destructive": true,
+      "example_body": {
+        "name": "{name}",
+        "device_config_id": "{device_config_id}",
+        "content": "{content}",
+        "script_type": "{script_type}"
+      },
+      "method": "POST",
+      "path": "/api/v1/data_script",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "name",
+        "device_config_id",
+        "content",
+        "script_type"
+      ],
+      "required_query": [],
+      "summary": "创建数据处理脚本",
+      "tool_name": "community_script_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "script.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{id}",
+        "name": "{name}",
+        "device_config_id": "{device_config_id}",
+        "content": "{content}",
+        "script_type": "{script_type}",
+        "updated_at": "{updated_at}"
+      },
+      "method": "PUT",
+      "path": "/api/v1/data_script",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id",
+        "name",
+        "device_config_id",
+        "content",
+        "script_type"
+      ],
+      "required_query": [],
+      "summary": "修改数据处理脚本",
+      "tool_name": "community_script_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "script.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/data_script/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除数据处理脚本",
+      "tool_name": "community_script_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "script.enable",
+      "destructive": true,
+      "example_body": {
+        "id": "{id}",
+        "enable_flag": "Y"
+      },
+      "method": "PUT",
+      "path": "/api/v1/data_script/enable",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id",
+        "enable_flag"
+      ],
+      "required_query": [],
+      "summary": "启停指定脚本",
+      "tool_name": "community_script_enable",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "service.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/list",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "service_type",
+        "search"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按服务类型和名称查询服务",
+      "tool_name": "community_service_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "service.get",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/detail/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "读取服务详情",
+      "tool_name": "community_service_get",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "service.select",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/plugin/select",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_type"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "列出设备类型可选的服务",
+      "tool_name": "community_service_select",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "service.info",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/plugin/info",
+      "path_parameters": [],
+      "query_parameters": [
+        "service_identifier"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "service_identifier"
+      ],
+      "summary": "根据服务标识查询插件",
+      "tool_name": "community_service_info",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "instance.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/access/list",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "service_plugin_id"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询接入服务实例",
+      "tool_name": "community_instance_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "instance.operation",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/access/operations/:key",
+      "path_parameters": [
+        "key"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询创建接入实例的结果",
+      "tool_name": "community_instance_operation",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "instance.form",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/service/access/voucher/form",
+      "path_parameters": [],
+      "query_parameters": [
+        "service_plugin_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "service_plugin_id"
+      ],
+      "summary": "读取接入凭据表单定义",
+      "tool_name": "community_instance_form",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "service.create",
+      "destructive": false,
+      "example_body": {
+        "name": "{name}",
+        "service_identifier": "{service_identifier}",
+        "service_type": 1,
+        "version": "{version}"
+      },
+      "method": "POST",
+      "path": "/api/v1/service",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "name",
+        "service_identifier",
+        "service_type"
+      ],
+      "required_query": [],
+      "summary": "创建服务插件",
+      "tool_name": "community_service_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "service.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{id}",
+        "name": "{name}",
+        "service_identifier": "{service_identifier}",
+        "service_type": 1,
+        "version": "{version}"
+      },
+      "method": "PUT",
+      "path": "/api/v1/service",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id",
+        "name",
+        "service_identifier",
+        "service_type"
+      ],
+      "required_query": [],
+      "summary": "更新服务插件",
+      "tool_name": "community_service_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "service.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/service/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除服务插件",
+      "tool_name": "community_service_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "instance.create",
+      "destructive": false,
+      "example_body": {
+        "name": "{name}",
+        "service_plugin_id": "{service_plugin_id}",
+        "voucher": "{voucher}"
+      },
+      "method": "POST",
+      "path": "/api/v1/service/access",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "name",
+        "service_plugin_id",
+        "voucher"
+      ],
+      "required_query": [],
+      "summary": "创建接入实例",
+      "tool_name": "community_instance_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "instance.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{id}"
+      },
+      "method": "PUT",
+      "path": "/api/v1/service/access",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "id"
+      ],
+      "required_query": [],
+      "summary": "更新接入实例",
+      "tool_name": "community_instance_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "instance.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/service/access/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除接入实例",
+      "tool_name": "community_instance_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "menu.create",
+      "destructive": false,
+      "example_body": {
+        "element_code": "{element_code}",
+        "element_type": "{element_type}",
+        "parent_id": "{parentID}",
+        "authority": "TENANT_ADMIN"
+      },
+      "method": "POST",
+      "path": "/api/v1/ui_elements",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "parent_id",
+        "element_code",
+        "authority"
+      ],
+      "required_query": [],
+      "summary": "创建界面元素",
+      "tool_name": "community_menu_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "menu.update",
+      "destructive": true,
+      "example_body": {
+        "id": "{id}",
+        "element_code": "{element_code}",
+        "element_type": "{element_type}",
+        "parent_id": "{parentID}",
+        "authority": "TENANT_ADMIN"
+      },
+      "method": "PUT",
+      "path": "/api/v1/ui_elements",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "parent_id",
+        "element_code",
+        "authority",
+        "id"
+      ],
+      "required_query": [],
+      "summary": "更新界面元素",
+      "tool_name": "community_menu_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "menu.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/ui_elements/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除界面元素",
+      "tool_name": "community_menu_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "topic.create",
+      "destructive": false,
+      "example_body": {
+        "device_config_id": "{device_config_id}",
+        "direction": "up",
+        "source_topic": "{source_topic}",
+        "target_topic": "{target_topic}",
+        "name": "温度上报"
+      },
+      "method": "POST",
+      "path": "/api/v1/device/topic-mappings",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "device_config_id",
+        "direction",
+        "source_topic",
+        "target_topic",
+        "name"
+      ],
+      "required_query": [],
+      "summary": "创建主题映射",
+      "tool_name": "community_topic_create",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "topic.update",
+      "destructive": true,
+      "example_body": {
+        "device_config_id": "{device_config_id}",
+        "direction": "up",
+        "source_topic": "{source_topic}",
+        "target_topic": "{target_topic}"
+      },
+      "method": "PUT",
+      "path": "/api/v1/device/topic-mappings/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "更新主题映射",
+      "tool_name": "community_topic_update",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "topic.delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/device/topic-mappings/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除主题映射",
+      "tool_name": "community_topic_delete",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "topic.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/device/topic-mappings",
+      "path_parameters": [],
+      "query_parameters": [
+        "device_config_id"
+      ],
+      "required_fields": [],
+      "required_query": [
+        "device_config_id"
+      ],
+      "summary": "查看设备配置的主题映射",
+      "tool_name": "community_topic_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "menu.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/ui_elements",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询界面元素",
+      "tool_name": "community_menu_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "menu.tree",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/ui_elements/menu",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看菜单结构",
+      "tool_name": "community_menu_tree",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "menu.select",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/ui_elements/select/form",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看可选父菜单",
+      "tool_name": "community_menu_select",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.list",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/dict",
+      "path_parameters": [],
+      "query_parameters": [
+        "page",
+        "page_size",
+        "dict_code"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询字典列表",
+      "tool_name": "community_dictionary_list",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.enum",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/dict/enum",
+      "path_parameters": [],
+      "query_parameters": [
+        "dict_code",
+        "language_code"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "按语言查询枚举",
+      "tool_name": "community_dictionary_enum",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.languages",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/dict/language/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查询字典翻译",
+      "tool_name": "community_dictionary_languages",
+      "write": false
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.protocols",
+      "destructive": false,
+      "method": "GET",
+      "path": "/api/v1/dict/protocol/service",
+      "path_parameters": [],
+      "query_parameters": [
+        "language_code"
+      ],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "查看协议服务菜单",
+      "tool_name": "community_dictionary_protocols",
+      "write": false
+    },
+    {
+      "body_required": true,
+      "cli_name": "dictionary.column-create",
+      "destructive": false,
+      "example_body": {
+        "dict_code": "{dict_code}",
+        "dict_value": "{dict_value}"
+      },
+      "method": "POST",
+      "path": "/api/v1/dict/column",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "dict_code",
+        "dict_value"
+      ],
+      "required_query": [],
+      "summary": "添加字典列",
+      "tool_name": "community_dictionary_column_create",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.column-delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/dict/column/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除字典列",
+      "tool_name": "community_dictionary_column_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "dictionary.language-create",
+      "destructive": false,
+      "example_body": {
+        "dict_id": "{dict_id}",
+        "language_code": "{language_code}",
+        "translation": "{translation}"
+      },
+      "method": "POST",
+      "path": "/api/v1/dict/language",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "dict_id",
+        "language_code",
+        "translation"
+      ],
+      "required_query": [],
+      "summary": "添加字典翻译",
+      "tool_name": "community_dictionary_language_create",
+      "write": true
+    },
+    {
+      "body_required": false,
+      "cli_name": "dictionary.language-delete",
+      "destructive": true,
+      "method": "DELETE",
+      "path": "/api/v1/dict/language/:id",
+      "path_parameters": [
+        "id"
+      ],
+      "query_parameters": [],
+      "required_fields": [],
+      "required_query": [],
+      "summary": "删除字典翻译",
+      "tool_name": "community_dictionary_language_delete",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "plan.preview",
+      "destructive": true,
+      "example_body": {
+        "device_id": "{device_id}",
+        "identify": "{identify}",
+        "value": "{\"value\":1}"
+      },
+      "method": "POST",
+      "path": "/api/v1/command/datas/plans/preview",
+      "path_parameters": [],
+      "query_parameters": [],
+      "required_fields": [
+        "device_id",
+        "identify"
+      ],
+      "required_query": [],
+      "summary": "仅限启用命令计划的部署。冻结命令计划，未授权、不下发",
+      "tool_name": "community_plan_preview",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "plan.authorize",
+      "destructive": true,
+      "example_body": {
+        "plan_hash": "{plan_hash}"
+      },
+      "method": "POST",
+      "path": "/api/v1/command/datas/plans/:plan_id/authorize",
+      "path_parameters": [
+        "plan_id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "plan_hash"
+      ],
+      "required_query": [],
+      "summary": "仅限启用命令计划的部署。授权已核对的命令计划，不下发",
+      "tool_name": "community_plan_authorize",
+      "write": true
+    },
+    {
+      "body_required": true,
+      "cli_name": "plan.submit",
+      "destructive": true,
+      "example_body": {
+        "plan_hash": "{plan_hash}",
+        "authorization_id": "{authorization_id}",
+        "idempotency_key": "{idempotency_key}"
+      },
+      "method": "POST",
+      "path": "/api/v1/command/datas/plans/:plan_id/submit",
+      "path_parameters": [
+        "plan_id"
+      ],
+      "query_parameters": [],
+      "required_fields": [
+        "plan_hash",
+        "authorization_id",
+        "idempotency_key"
+      ],
+      "required_query": [],
+      "summary": "仅限启用命令计划的部署。提交已授权计划，重试必须复用请求体内的 idempotency_key",
+      "tool_name": "community_plan_submit",
+      "write": true
     }
   ],
   "schema_version": 1,

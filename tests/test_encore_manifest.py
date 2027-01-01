@@ -60,7 +60,7 @@ def test_native_sensitive_and_non_json_boundaries():
     native = [op for op in operations.values() if op["source_ref"].startswith(
         ("v1.4.11:encore-api/devicemetadata/", "v1.4.11:encore-api/fileassets/",
          "v1.4.11:encore-api/l3-core/connectorcatalog/"))]
-    assert len(native) == 63 and all(op["enabled"] for op in native)
+    assert len(native) == 81 and all(op["enabled"] for op in native)
     assert "to" not in operations["encore_device_status_history"]["query_parameters"]
     assert operations["encore_device_credentials"]["sensitive_response"]
     assert operations["encore_device_credential_create"]["sensitive_response"]

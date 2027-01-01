@@ -61,6 +61,9 @@ def test_encore_header_body_etag_and_unknown_write(monkeypatch):
         assert seen[-1].headers["idempotency-key"] == "update-key-1"
         assert seen[-1].headers["if-match"] == '"rev-1"'
         assert "x-tenant-id" not in seen[-1].headers
+        assert "x-notification-binding-version" not in seen[-1].headers
+        await client.request_api("encore", "GET", "/api/v2/notification-groups")
+        assert seen[-1].headers["x-notification-binding-version"] == "2"
         for method, expected in (("GET", "invalid_response"), ("POST", "outcome_unknown")):
             result = await client.request_api("encore", method, "/api/v2/html", outcome_sensitive=method == "POST")
             assert not result["ok"] and result["error"]["type"] == expected

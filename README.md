@@ -1,6 +1,6 @@
 # ThingsPanel MCP for Community v1.4.11
 
-The native Mac package omits the notification service. Mac mode excludes its 19 tools.
+The native Mac package omits the notification service. Mac mode excludes its 58 tools.
 
 Install this 0.3.1.dev0 checkout with Python 3.10 or newer. The published 0.3.0 wheel predates the Mac gateway option.
 
@@ -14,7 +14,7 @@ export THINGSPANEL_TOKEN='<user-token>'
 thingspanel-mcp --transport stdio
 ```
 
-Configure the Encore base URL explicitly. HTTPS is required except on loopback. Supply credentials securely and keep stdout reserved for the MCP protocol. The default tool list includes the 63 native metadata operations verified against Community v1.4.11. Focused device, telemetry, control and asset tools are enabled by default. Setting `THINGSPANEL_ENABLE_NATIVE_METADATA=0` disables focused native helpers; the formal generic native API tools remain available.
+Configure the Encore base URL explicitly. HTTPS is required except on loopback. Supply credentials securely and keep stdout reserved for the MCP protocol. The default tool list includes the 81 native metadata and asset operations verified against Community v1.4.11. Focused device, telemetry, control and asset tools are enabled by default. Setting `THINGSPANEL_ENABLE_NATIVE_METADATA=0` disables focused native helpers; the formal generic native API tools remain available.
 
 Northbound tools are also disabled by default. Enable `THINGSPANEL_ENABLE_NORTHBOUND=1` only after the Northbound service has actually been built and deployed.
 

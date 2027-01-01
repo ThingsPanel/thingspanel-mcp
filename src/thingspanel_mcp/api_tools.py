@@ -57,6 +57,12 @@ def register_api_tools(server: FastMCP, client: Optional[ThingsPanelClient] = No
             f"身份策略：{operation.get('security', '服务端鉴权')}。"
             "路径变量放在 path_params，查询参数放在 query，JSON 请求体放在 body。"
         )
+        if operation.get("query_parameters"):
+            description += "可用查询参数包括 " + ", ".join(operation["query_parameters"]) + "。"
+        if operation.get("body_fields"):
+            description += "请求体字段包括 " + ", ".join(operation["body_fields"]) + "。"
+        if operation.get("requires_idempotency"):
+            description += "提供 idempotency_key，同一次操作重试时复用原键。"
         if operation.get("stream"):
             description += "流接口最多读取 20 条消息或 30 秒；WebSocket 首条鉴权/订阅消息放在 body。"
         if operation.get("sensitive_response"):
