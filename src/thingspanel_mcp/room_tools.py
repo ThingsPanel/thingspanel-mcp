@@ -12,6 +12,7 @@ from pydantic import StrictBool
 
 from .community_tools import origin, redact
 from .config import config
+from .gateway import mac_gateway
 
 TIMEOUT = 240
 LIMIT = 256 * 1024
@@ -132,6 +133,8 @@ def register_room_tools(server):
                     if not token:
                         raise ValueError
                     env.update(TPCTL_BASE_URL=base, TPCTL_TOKEN=token)
+                    if mac_gateway():
+                        env["TPCTL_GATEWAY"] = "mac"
                 if mode in ("apply", "arm", "verify"):
                     if not vis or os.getenv("TPCTL_AUX_BASE_URL") != base:
                         raise ValueError

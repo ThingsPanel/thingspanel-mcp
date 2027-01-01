@@ -2,11 +2,17 @@
 import os
 
 
+def mac_gateway() -> bool:
+    return os.getenv("THINGSPANEL_ENCORE_GATEWAY") == "mac" and os.getenv("THINGSPANEL_MANAGED_HTTP") != "1"
+
+
 def gateway_path(path: str) -> str:
-    if os.getenv("THINGSPANEL_ENCORE_GATEWAY") != "1" or os.getenv("THINGSPANEL_MANAGED_HTTP") == "1":
+    mode = os.getenv("THINGSPANEL_ENCORE_GATEWAY")
+    if mode not in {"1", "mac"} or os.getenv("THINGSPANEL_MANAGED_HTTP") == "1":
         return path
+    # The native Mac gateway forwards v2 directly and only strips the prefix for v1.
     core = {"device-number-validations", "device-statistics", "file-assets", "metadata-downloads",
             "metadata-operations", "processing-script-tests", "reading-exports"}
-    if path.startswith("/v1/") or (path.startswith("/api/v2/") and path.split("/")[3] in core):
+    if path.startswith("/v1/") or (mode == "1" and path.startswith("/api/v2/") and path.split("/")[3] in core):
         return "/automation-core" + path
     return path

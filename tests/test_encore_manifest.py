@@ -22,8 +22,8 @@ def test_unique_explicit_operations_and_source_versions():
         assert op["method"] in {"GET", "POST", "PUT", "PATCH", "DELETE"}
         assert op["path"].startswith(("/api/v2/", "/v1/"))
         assert set(op["path_parameters"]) == set(re.findall(r":([A-Za-z][A-Za-z0-9_]*)", op["path"]))
-        assert op["source_ref"].startswith(("7f694779", "d4e0540b", "v1.4.8"))
-        assert op["availability"] in {"community_main", "metadata_candidate", "community_optional"}
+        assert op["source_ref"].startswith("v1.4.11:encore-api/")
+        assert op["availability"] in {"community_main", "community_optional"}
         assert op["enabled"] == (op["availability"] == "community_main")
         assert not op["destructive"] or op["write"]
         assert op["idempotency_location"] in (None, "header", "body")
@@ -31,7 +31,7 @@ def test_unique_explicit_operations_and_source_versions():
         if op["idempotency_location"] == "body":
             assert op["idempotency_field"] == "request_id"
         if op["requires_if_match"]:
-            assert op["source_ref"].startswith("v1.4.8") and op["write"]
+            assert op["write"] and "/devicemetadata/" in op["source_ref"]
 
 
 def test_no_internal_endpoints_or_unsupported_native_enablement():
@@ -39,8 +39,6 @@ def test_no_internal_endpoints_or_unsupported_native_enablement():
         assert "/internal/" not in op["path"]
         assert "notification-ingress" not in op["path"]
         assert "notification-group-projections" not in op["path"]
-        if op["availability"] == "metadata_candidate":
-            assert not op["enabled"]
 
 
 def test_automation_idempotency_and_admin_instance_paths():
@@ -56,11 +54,14 @@ def test_automation_idempotency_and_admin_instance_paths():
     assert operations["encore_device_command_send"]["destructive"]
 
 
-def test_candidate_sensitive_and_non_json_boundaries():
+def test_native_sensitive_and_non_json_boundaries():
     document = json.loads(MANIFEST.read_text(encoding="utf-8"))
     operations = {op["tool_name"]: op for op in document["operations"]}
-    candidate = [op for op in operations.values() if op["source_ref"].startswith("v1.4.8")]
-    assert len(candidate) == 63
+    native = [op for op in operations.values() if op["source_ref"].startswith(
+        ("v1.4.11:encore-api/devicemetadata/", "v1.4.11:encore-api/fileassets/",
+         "v1.4.11:encore-api/l3-core/connectorcatalog/"))]
+    assert len(native) == 63 and all(op["enabled"] for op in native)
+    assert "to" not in operations["encore_device_status_history"]["query_parameters"]
     assert operations["encore_device_credentials"]["sensitive_response"]
     assert operations["encore_device_credential_create"]["sensitive_response"]
     assert operations["encore_device_credential_rotate"]["sensitive_response"]
@@ -72,8 +73,8 @@ def test_candidate_sensitive_and_non_json_boundaries():
     assert operations["encore_simulator_session_close"]["idempotency_location"] is None
     assert not operations["encore_processing_script_test"]["write"]
     excluded = {(op["method"], op["path"]): op for op in document["excluded_operations"]}
-    assert excluded[("POST", "/api/v2/file-assets")]["availability"] == "metadata_candidate"
-    assert excluded[("GET", "/api/v2/metadata-downloads/:downloadID")]["availability"] == "metadata_candidate"
+    assert excluded[("POST", "/api/v2/file-assets")]["availability"] == "dedicated_tool"
+    assert excluded[("GET", "/api/v2/metadata-downloads/:downloadID")]["availability"] == "dedicated_tool"
     assert excluded[("GET", "/api/v2/device-observation-stream")]["availability"] == "not_registered"
     assert all(key not in {(o["method"], o["path"]) for o in operations.values()} for key in excluded)
 

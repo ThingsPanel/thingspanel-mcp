@@ -1,6 +1,12 @@
 # 社区工具与 tpctl
 
-0.3.0 为独立 MCP 增加可选的 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
+独立 MCP 可选启用 82 个用户业务工具，涵盖插件与算法、首页看板与大屏模板、用户与权限。默认不注册。托管 HTTP 保持原有身份策略，不读取这些扩展。
+
+## 社区版 v1.4.11
+
+本次核对使用社区后端 `a41a235e` 和安装仓 `2ca8ab0`。135 条默认 Encore 操作和 20 条可选北向操作按源码声明核对，其中 5 条通知操作匹配通配路由。82 条扩展操作按 `community-api/community/routes.go` 的方法和路径核对。路由匹配不能证明服务已部署、账号已获授权或业务执行成功。
+
+两种网关都为 `/v1/` 添加 `/automation-core`。Linux Docker 还为设备编号校验、设备统计、文件资产、元数据下载和操作、脚本测试及读数导出添加该前缀。Mac 原生包直接使用 `/api/v2/`，本机入口为 `http://127.0.0.1:54817`。Mac 原生包没有部署通知服务，MCP 在 mac 模式下跳过 19 个通知工具，默认 Encore 操作由 135 条变为 116 条。配套 CLI 设置 `TPCTL_GATEWAY=mac`。托管 HTTP 忽略此开关，需要单独部署 MCP 服务。
 
 ## 独立客户端
 
@@ -10,7 +16,7 @@
 | --- | --- |
 | THINGSPANEL_TOKEN | 目标服务器的用户令牌，使用 default 身份 |
 | THINGSPANEL_ENCORE_BASE_URL | 原有 Encore 入口 |
-| THINGSPANEL_ENCORE_GATEWAY | 社区统一网关设为 1，为自动化和指定原生资源添加 /automation-core。服务直连保持未设置 |
+| THINGSPANEL_ENCORE_GATEWAY | Linux Docker 设为 1，Mac 原生包设为 mac，直连服务时不设置 |
 | THINGSPANEL_ENABLE_COMMUNITY | 设为 1 后注册社区工具 |
 | THINGSPANEL_COMMUNITY_BASE_URL | 显式指定目标源，例如 https://iot.example.com。仅回环允许 HTTP，禁止路径、查询串及 URL 内嵌凭据 |
 | TPCTL_READ_ONLY | 设为 1 后禁止新增的社区工具写入。原有工具权限仍由其自身契约和服务端控制 |
@@ -29,7 +35,7 @@ printf '%s' '{"query":{"page":1,"page_size":20}}' | tpctl --dry-run invoke commu
 
 ## 维护
 
-原有 155 个接口以本仓库 encore_manifest.json 为准。设备状态历史在社区版仅接收 from，加载时移除不受服务支持的 to。社区扩展清单从社区后端 cli/tpctl-go 的 tpctl capabilities --export-community 生成。更新前查看差异，在后端 CLI 目录运行 python3 check_mcp.py CLI可执行文件 MCP仓库目录。打包时将两份清单放入 Python 包。运行时不需要启动 CLI 子进程。
+原有 155 个接口以本仓库 encore_manifest.json 为准。设备状态历史在社区版仅接收 from，清单已移除不受服务支持的 to。社区扩展清单从社区后端 cli/tpctl-go 的 tpctl capabilities --export-community 生成。更新前查看差异，在后端 CLI 目录运行 python3 check_mcp.py CLI可执行文件 MCP仓库目录。打包时将两份清单放入 Python 包。运行时不需要启动 CLI 子进程。
 
 community_plugin_install 可传 idempotency_key，使用 8 至 128 位英文字母、数字或 ._:-。仅通过 Idempotency-Key 请求头发送。结果未知时先查安装状态。
 
@@ -54,3 +60,5 @@ community_plugin_install 可传 idempotency_key，使用 8 至 128 位英文字�
 - 调用 `room_rollback` 并只传 project，联网预览停用。经批准后在同一会话调用同名工具并传 plan_hash 和 confirmed=true。仅停用本项目启用的规则，保留设备、大屏、通知配置和历史，无法撤回已发消息。
 
 每次确认限定原项目、入口、操作和本地状态。同一份计划只能提交一次。TPCTL_READ_ONLY=1 阻止确认写入。回滚和事件查询仅向子进程传平台身份，不依赖 ThingsVis 令牌。
+
+设备删除收到 202 后，用 encore_metadata_operation 查询 data.id。删除分组前须解除成员关系，即使已删除的设备不再显示于成员列表，也可用原设备 ID 和当前分组版本解除关系。
